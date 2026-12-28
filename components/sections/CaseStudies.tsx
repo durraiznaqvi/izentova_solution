@@ -23,6 +23,7 @@ export default function CaseStudies({ intro = true }: { intro?: boolean }) {
             Websites and apps we have designed and built, from first concept to launch.
           </SectionHead>
         )}
+        {!intro && <h2 className="sr-only">Website and app projects</h2>}
         <div className="grid gap-6 md:grid-cols-3">
           {projects.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.08}>

@@ -4,7 +4,7 @@ import CTASection from "@/components/sections/CTASection";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Case Studies",
+  "Website and App Projects | Izentova Case Studies",
   "Website and app projects from Izentova Solutions, plus AI, telecommunications and cybersecurity engagement areas.",
   "/case-studies"
 );

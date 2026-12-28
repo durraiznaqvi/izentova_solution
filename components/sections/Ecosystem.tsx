@@ -51,6 +51,7 @@ export default function Ecosystem() {
           </ol>
           <Stage
             kind="diagram"
+            fallback={<SolutionGlyph type={disciplines[active].visual} className="stage-glyph" />}
             order={disciplines.map((d) => d.visual)}
             active={active}
             onHover={setActive}

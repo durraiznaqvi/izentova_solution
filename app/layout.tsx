@@ -5,7 +5,9 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/layout/BackToTop";
 import { site } from "@/lib/site";
-import { jsonLd } from "@/lib/json-ld";
+import JsonLd from "@/components/seo/JsonLd";
+import Analytics from "@/components/analytics/Analytics";
+import { solutions } from "@/data/solutions";
 
 const title = "Izentova Solutions | Engineering the Intelligent Future";
 const description =
@@ -13,20 +15,13 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // set these on the host after adding the property in Search Console or Bing Webmaster Tools
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {},
+  },
   title: { default: title, template: "%s | Izentova Solutions" },
   description,
-  keywords: [
-    "Izentova Solutions",
-    "Telecommunications Solutions",
-    "AI Solutions",
-    "Enterprise AI",
-    "IT Solutions",
-    "Cybersecurity Solutions",
-    "Technology Consulting",
-    "Digital Transformation",
-    "Enterprise Technology",
-    "Telecom Consulting",
-  ],
   openGraph: { title, description, url: site.url, siteName: site.name, locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image", title, description },
   icons: {
@@ -49,27 +44,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
     >
       <body className="flex min-h-screen flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLd({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: site.name,
-              url: site.url,
-              logo: `${site.url}/icon-512.png`,
-              description,
-              email: site.email,
-              telephone: site.phone.replaceAll(" ", ""),
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "201, Omer bin Abdulaziz, Al Zehra Dist.",
-                addressLocality: "Riyadh",
-                postalCode: "12211",
-                addressCountry: "SA",
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": `${site.url}/#organization`,
+                name: site.name,
+                url: site.url,
+                logo: `${site.url}/icon-512.png`,
+                description,
+                email: site.email,
+                telephone: site.phone.replaceAll(" ", ""),
+                address: { "@type": "PostalAddress", ...site.postalAddress },
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  contactType: "sales",
+                  email: site.email,
+                  telephone: site.phone.replaceAll(" ", ""),
+                },
+                knowsAbout: solutions.map((x) => x.name),
+                ...(site.linkedin ? { sameAs: [site.linkedin] } : {}),
               },
-              ...(site.linkedin ? { sameAs: [site.linkedin] } : {}),
-            }),
+              {
+                "@type": "WebSite",
+                "@id": `${site.url}/#website`,
+                name: site.name,
+                url: site.url,
+                inLanguage: "en",
+                publisher: { "@id": `${site.url}/#organization` },
+              },
+            ],
           }}
         />
         <a
@@ -84,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <BackToTop />
+        <Analytics />
       </body>
     </html>
   );

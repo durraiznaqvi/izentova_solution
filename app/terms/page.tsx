@@ -1,7 +1,7 @@
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Terms of Service", "Terms of service for Izentova Solutions.", "/terms");
+export const metadata = pageMetadata("Terms of Service", "Terms that apply to visitors using izentova.com, the website of Izentova Solutions in Riyadh.", "/terms");
 
 const sections = [
   {

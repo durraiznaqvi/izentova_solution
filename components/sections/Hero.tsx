@@ -16,13 +16,16 @@ export default function Hero() {
     >
       <div className="wrap grid items-center gap-6 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:py-20">
         <div className="relative z-10">
-          <p className="eyebrow">Technology without limits</p>
-          <h1 className="display h1-split mt-5">
-            Engineering the <span className="text-[var(--green)]">intelligent future</span>
+          <h1>
+            <span className="eyebrow block">IT solutions company in Riyadh, Saudi Arabia</span>
+            <span className="display h1-split mt-5 block">
+              Engineering the <span className="text-[var(--green)]">intelligent future</span>
+            </span>
           </h1>
           <p className="lead mt-6 max-w-[520px]">
-            Telecommunications, artificial intelligence, enterprise IT, cybersecurity and
-            consulting, engineered to work as one secure, connected system.
+            Izentova is a Riyadh technology company delivering telecommunications, artificial
+            intelligence, enterprise IT, cybersecurity and consulting as one secure, connected
+            system.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button href="/solutions">Explore solutions</Button>

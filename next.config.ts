@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV === "development";
+// Google Analytics is allowed only when a measurement ID is configured at build time
+const ga = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID ?? "");
 
 /*
  * Pages are built as static HTML, so scripts cannot carry a per-request nonce;
@@ -9,11 +11,11 @@ const dev = process.env.NODE_ENV === "development";
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}${ga ? " https://www.googletagmanager.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${ga ? " https://*.google-analytics.com https://*.googletagmanager.com" : ""}`,
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${ga ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : ""}`,
   "object-src 'none'",
   "frame-src 'none'",
   "base-uri 'self'",
@@ -41,7 +43,18 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // keep the *.vercel.app copies out of search results
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
+  async redirects() {
+    return [{ source: "/solutions/technology-consulting", destination: "/solutions/consulting", permanent: true }];
   },
 };
 

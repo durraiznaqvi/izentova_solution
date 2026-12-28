@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { submitContactForm } from "@/lib/contact-adapter";
 import { clean, limits, services, validate, type Field, type FieldErrors } from "@/lib/contact-schema";
 import { site } from "@/lib/site";
@@ -52,7 +53,10 @@ export default function ContactForm() {
     setBusy(false);
 
     // the form stays mounted on failure, so nothing typed is lost
-    if (result.ok) setSent(true);
+    if (result.ok) {
+      track("generate_lead", { form: "contact", page: window.location.pathname });
+      setSent(true);
+    }
     else if (result.fields) showErrors(form, result.fields);
     else
       setFailure(

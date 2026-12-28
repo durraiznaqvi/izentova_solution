@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+// add lastModified only from real edit dates
 const routes = [
   "",
   "/solutions",
@@ -25,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://izentova.com";
   return routes.map((route) => ({
     url: `${base}${route}`,
-    lastModified: new Date(),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : 0.7,
   }));

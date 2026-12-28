@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Careers",
-  "Careers at Izentova Solutions: building intelligent, secure and connected technology systems.",
+  "Careers at Izentova Solutions in Riyadh: work on telecommunications, AI, IT infrastructure and cybersecurity systems.",
   "/careers"
 );
 

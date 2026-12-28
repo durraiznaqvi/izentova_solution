@@ -3,8 +3,8 @@ import ContactSection from "@/components/sections/ContactSection";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Contact",
-  "Get in touch with Izentova Solutions to discuss telecommunications, AI, IT, cybersecurity or consulting.",
+  "Contact Izentova in Riyadh | IT and Technology Enquiries",
+  "Contact Izentova Solutions in Al Zehra, Riyadh. Call +966 50 334 6039, email contact@izentova.com or send an enquiry about IT, AI or security.",
   "/contact"
 );
 

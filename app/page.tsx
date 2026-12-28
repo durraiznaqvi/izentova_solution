@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Hero from "@/components/sections/Hero";
 import Positioning from "@/components/sections/Positioning";
 import Stats from "@/components/sections/Stats";
@@ -13,7 +14,11 @@ import CTASection from "@/components/sections/CTASection";
 import Faq from "@/components/sections/Faq";
 import ContactSection from "@/components/sections/ContactSection";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = pageMetadata(
+  "IT Solutions Company in Riyadh, Saudi Arabia | Izentova",
+  "Izentova Solutions delivers enterprise IT, AI, cybersecurity, telecommunications and technology consulting services in Riyadh, Saudi Arabia.",
+  "/"
+);
 
 export default function Home() {
   return (

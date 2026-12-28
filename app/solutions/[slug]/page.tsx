@@ -10,7 +10,11 @@ import Stage from "@/components/three/Stage";
 import { focusAreas, solutions } from "@/data/solutions";
 import { solutionsMenu } from "@/data/nav";
 import { pageMetadata } from "@/lib/metadata";
-import { jsonLd } from "@/lib/json-ld";
+import JsonLd from "@/components/seo/JsonLd";
+import FaqList from "@/components/ui/FaqList";
+import Button from "@/components/ui/Button";
+import { serviceContent } from "@/data/service-content";
+import { site } from "@/lib/site";
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.id }));
@@ -23,30 +27,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const s = solutions.find((x) => x.id === slug);
-  return s ? pageMetadata(s.name, s.metaDescription, s.slug) : {};
+  const c = serviceContent[slug];
+  return s && c ? pageMetadata(c.title, c.description, s.slug) : {};
 }
 
 export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const solution = solutions.find((s) => s.id === slug);
   if (!solution) notFound();
+  const content = serviceContent[solution.id];
 
   const areas = solutionsMenu.find((c) => c.href === solution.slug)?.links ?? [];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLd({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://izentova.com/" },
-              { "@type": "ListItem", position: 2, name: "Solutions", item: "https://izentova.com/solutions" },
-              { "@type": "ListItem", position: 3, name: solution.name },
-            ],
-          }),
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: solution.name,
+          description: content.description,
+          url: `${site.url}${solution.slug}`,
+          provider: { "@id": `${site.url}/#organization` },
+          areaServed: { "@type": "Country", name: site.country },
         }}
       />
       <PageHero
@@ -65,6 +68,17 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           </div>
         }
       />
+
+      <section className="section">
+        <div className="wrap">
+          <div className="max-w-[760px]">
+            <h2 className="display h2">{content.heading}</h2>
+            {content.intro.map((p) => (
+              <p key={p} className="mt-5 text-[15.5px] text-[var(--muted)]">{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section section-soft">
         <div className="wrap">
@@ -104,12 +118,43 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             </ul>
           </Reveal>
 
-          <h2 className="mb-4 mt-16 text-xl">Explore other solutions</h2>
-          <div className="flex flex-wrap gap-3">
-            {solutions.filter((s) => s.id !== solution.id).map((s) => (
-              <Link key={s.id} href={s.slug} className="btn btn-ghost">{s.name}</Link>
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="wrap">
+          <h2 className="display h2 mb-10">{content.applicationsHeading}</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {content.applications.map((a) => (
+              <div key={a.sector} className="card">
+                <h3>{a.sector}</h3>
+                <p className="!mb-0">{a.use}</p>
+              </div>
             ))}
           </div>
+          <p className="mt-8">
+            <Link href="/industries" className="arrow-link">Technology solutions by industry</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <h2 className="display h2 mb-8">{content.questionsHeading}</h2>
+          <FaqList items={content.faqs} name={`faq-${solution.id}`} />
+
+          <h2 className="mb-6 mt-16 text-xl">Related services</h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {content.related.map((r) => (
+              <Link key={r.slug} href={`/solutions/${r.slug}`} className="card card-hover">
+                <h3>{r.anchor}</h3>
+                <p className="!mb-0">{r.why}</p>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-10">
+            <Button href="/contact">{`Discuss your ${solution.id === "it-solutions" ? "IT" : solution.name.toLowerCase().replace("artificial intelligence", "AI")} project`}</Button>
+          </p>
         </div>
       </section>
 

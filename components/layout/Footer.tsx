@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
+import ConsentSettings from "@/components/analytics/ConsentSettings";
 import { solutions } from "@/data/solutions";
 import { site } from "@/lib/site";
 
@@ -34,7 +35,7 @@ export default function Footer() {
             </Link>
             <p className="mt-5 max-w-[280px] text-sm text-[#b4cdbd]">
               {site.tagline} Telecommunications, artificial intelligence, IT, cybersecurity and
-              consulting from one technology partner.
+              consulting from one technology partner in {site.city}, {site.country}.
             </p>
             {site.linkedin && (
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={`${item} mt-5 inline-block`}>
@@ -76,6 +77,9 @@ export default function Footer() {
                     <span key={line} className="block">{line}</span>
                   ))}
                 </address>
+                {site.mapUrl && (
+                  <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className={item}>View on map</a>
+                )}
               </li>
             </ul>
           </div>
@@ -86,6 +90,7 @@ export default function Footer() {
           <div className="flex items-center gap-5">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>
+            <ConsentSettings />
           </div>
         </div>
       </div>

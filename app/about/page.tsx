@@ -4,8 +4,8 @@ import CTASection from "@/components/sections/CTASection";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "About",
-  "Izentova Solutions exists to simplify complex technology transformation across telecommunications, AI, IT and cybersecurity.",
+  "About Izentova | Technology Company in Riyadh",
+  "Izentova Solutions is a Riyadh technology company simplifying complex transformation across telecom, AI, IT, cybersecurity and consulting.",
   "/about"
 );
 
@@ -42,7 +42,7 @@ export default function AboutPage() {
       <PageHero
         label="Company"
         title="Simplifying complex technology transformation"
-        sub="We are a technology company built around one belief: organizations shouldn't have to stitch together five vendors to get one coherent system."
+        sub="We are a technology company in Riyadh, Saudi Arabia, built around one belief: organizations shouldn't have to stitch together five vendors to get one coherent system."
       />
       <section className="section section-soft">
         <div className="wrap grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

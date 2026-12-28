@@ -1,7 +1,8 @@
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import { gaId } from "@/lib/analytics";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Privacy Policy", "Privacy policy for Izentova Solutions.", "/privacy");
+export const metadata = pageMetadata("Privacy Policy", "How Izentova Solutions handles information collected through izentova.com, including contact enquiries.", "/privacy");
 
 const sections = [
   {
@@ -24,6 +25,14 @@ const sections = [
     title: "5. Your rights",
     body: "[Placeholder] Applicable rights under relevant data protection regulations will be described here.",
   },
+  ...(gaId
+    ? [
+        {
+          title: "Analytics cookies",
+          body: "With your consent, this website uses Google Analytics to measure page visits and actions such as sending the contact form. It sets cookies and processes usage data on Google's servers. Nothing you type into the form is sent to it. You can decline, or change your choice at any time using Cookie settings at the foot of the page.",
+        },
+      ]
+    : []),
   {
     title: "6. Contact",
     body: "Questions about this policy can be sent to contact@izentova.com.",

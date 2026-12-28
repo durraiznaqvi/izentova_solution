@@ -19,6 +19,32 @@ type Props = {
   onSelect?: (i: number) => void;
 };
 
+let weak: boolean | undefined;
+
+/** Devices that would struggle with live 3D get the flat artwork instead. */
+function lowPowered() {
+  return (weak ??= checkDevice());
+}
+
+function checkDevice() {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  if (nav.connection?.saveData || (nav.deviceMemory ?? 8) < 4 || (nav.hardwareConcurrency || 8) <= 2) return true;
+  // with this flag, no context means the browser would be rendering 3D in software
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  return !gl;
+}
+
+/** Resolves once the page has loaded and the browser is idle, so 3D never competes with content. */
+function pageSettled() {
+  return new Promise<void>((resolve) => {
+    const idle = () =>
+      "requestIdleCallback" in window ? requestIdleCallback(() => resolve(), { timeout: 2000 }) : setTimeout(resolve, 200);
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+  });
+}
+
 /** A lazily loaded 3D view. The engine is only downloaded once one is near the screen. */
 export default function Stage({ kind, order, label, className = "", active = -1, fallback, labels, onHover, onSelect }: Props) {
   const host = useRef<HTMLDivElement>(null);
@@ -45,6 +71,9 @@ export default function Stage({ kind, order, label, className = "", active = -1,
     const io = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
+      if (lowPowered()) return setState("failed");
+      await pageSettled();
+      if (cancelled) return;
       try {
         const { createView } = await import("./engine");
         if (cancelled) return;
