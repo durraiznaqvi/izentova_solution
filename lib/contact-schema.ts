@@ -6,6 +6,7 @@ export const services = [
   "IT Solutions",
   "Cybersecurity",
   "Technology Consulting",
+  "Project & Resource Coordination Services",
   "Other",
 ] as const;
 

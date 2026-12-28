@@ -106,7 +106,7 @@ export default function Header() {
           id="mega-menu"
           className="absolute inset-x-0 top-full hidden border-y border-[var(--line)] bg-white shadow-[0_30px_50px_-30px_rgba(16,69,35,0.3)] min-[1080px]:block"
         >
-          <div className="wrap grid grid-cols-5 gap-7 py-9">
+          <div className="wrap grid grid-cols-6 gap-5 py-9">
             {solutionsMenu.map((cat) => (
               <div key={cat.label}>
                 <Link

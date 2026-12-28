@@ -9,6 +9,7 @@ const routes = [
   "/solutions/it-solutions",
   "/solutions/cybersecurity",
   "/solutions/consulting",
+  "/solutions/project-resource-coordination",
   "/industries",
   "/about",
   "/case-studies",

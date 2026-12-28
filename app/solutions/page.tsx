@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Enterprise IT Solutions in Saudi Arabia | Izentova",
-  "Five connected disciplines from Riyadh: enterprise IT, AI, cybersecurity, telecommunications and technology consulting for Saudi organizations.",
+  "Six disciplines from Riyadh: enterprise IT, AI, cybersecurity, telecom, technology consulting and project coordination for Saudi organizations.",
   "/solutions"
 );
 
@@ -21,9 +21,9 @@ export default function SolutionsPage() {
         crumb="Solutions"
         label="Capabilities"
         title="Enterprise IT solutions in Saudi Arabia"
-        sub="Five disciplines from one technology partner in Riyadh: telecommunications, artificial intelligence, IT, cybersecurity and strategy."
+        sub="Six disciplines from one partner in Riyadh: telecommunications, artificial intelligence, IT, cybersecurity, strategy and project coordination."
       />
-      <h2 className="sr-only">Our five technology disciplines</h2>
+      <h2 className="sr-only">Our six disciplines</h2>
       <ServiceCards intro={false} />
       <section className="section">
         <div className="wrap">
@@ -40,7 +40,8 @@ export default function SolutionsPage() {
             <p>
               On that base, <Link className={link} href="/solutions/artificial-intelligence">AI and automation solutions</Link> put
               company data to work, while <Link className={link} href="/solutions/telecommunications">telecom and network solutions</Link> connect
-              people, sites and services. <Link className={link} href="/industries">See the industries we serve</Link> or{" "}
+              people, sites and services. <Link className={link} href="/solutions/project-resource-coordination">Project and resource coordination</Link> adds
+              planning, vendor and site support through specialized third-party providers. <Link className={link} href="/industries">See the industries we serve</Link> or{" "}
               <Link className={link} href="/contact">discuss your project</Link>.
             </p>
           </div>

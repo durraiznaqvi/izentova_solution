@@ -7,28 +7,19 @@ import SectionHead from "@/components/ui/SectionHead";
 import SolutionGlyph from "@/components/ui/SolutionGlyph";
 import { solutions } from "@/data/solutions";
 
-/** Three cards, then two centred (desktop); two columns (tablet); one (mobile). */
-const place = [
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2 lg:col-start-2",
-  "md:col-span-2 md:w-[calc(50%-12px)] md:justify-self-center lg:w-auto lg:justify-self-stretch",
-];
-
 export default function ServiceCards({ intro = true }: { intro?: boolean }) {
   return (
     <section id="solutions" className="section section-soft">
       <div className="wrap">
         {intro && (
           <SectionHead eyebrow="What we do" title="Our solutions">
-            Five disciplines, from network infrastructure to artificial intelligence, security and
-            strategy.
+            Six disciplines, from network infrastructure and artificial intelligence to security,
+            strategy and project coordination.
           </SectionHead>
         )}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+        <div className="grid gap-6 md:auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
           {solutions.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 3) * 0.08} className={place[i]}>
+            <Reveal key={s.id} delay={(i % 3) * 0.08} className="h-full">
               <TiltCard>
                 <div className="service-visual">
                   <span className="service-number" aria-hidden="true">{s.index}</span>

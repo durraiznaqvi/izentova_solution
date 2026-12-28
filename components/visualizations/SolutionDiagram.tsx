@@ -83,12 +83,34 @@ function Strategy() {
   );
 }
 
+/** A planning hub linked to teams, resources and vendors, above a milestone line. */
+function Coordination() {
+  const hub = [160, 100];
+  const nodes = [[60, 45], [260, 45], [60, 155], [260, 155]];
+  return (
+    <>
+      {nodes.map(([x, y], i) => (
+        <line key={i} x1={hub[0]} y1={hub[1]} x2={x} y2={y} stroke={C} strokeOpacity=".5" className="dash" />
+      ))}
+      {nodes.map(([x, y], i) => (
+        <rect key={i} x={x - 22} y={y - 16} width="44" height="32" rx="8" fill={PALE} />
+      ))}
+      <rect x={hub[0] - 34} y={hub[1] - 26} width="68" height="52" rx="10" fill={C} />
+      <line x1="40" y1="220" x2="280" y2="220" stroke={C} strokeWidth="2.5" />
+      {[40, 100, 160, 220, 280].map((x) => (
+        <circle key={x} cx={x} cy={220} r="7" fill={x < 200 ? C : PALE} />
+      ))}
+    </>
+  );
+}
+
 const map: Record<Solution["visual"], () => React.ReactElement> = {
   network: Network,
   neural: Neural,
   infrastructure: Infrastructure,
   security: Security,
   strategy: Strategy,
+  coordination: Coordination,
 };
 
 export default function SolutionDiagram({ type }: { type: Solution["visual"] }) {

@@ -2,7 +2,13 @@ import Reveal from "@/components/motion/Reveal";
 import Button from "@/components/ui/Button";
 import { site } from "@/lib/site";
 
-export default function CTASection() {
+export default function CTASection({
+  title = "Your next technology advantage starts here",
+  text = "Whether you're modernizing infrastructure, deploying AI, strengthening security or transforming enterprise operations, our specialists can help design the path forward.",
+}: {
+  title?: string;
+  text?: string;
+}) {
   return (
     <section className="wrap py-16">
       <div className="deep relative overflow-hidden rounded-[24px] px-6 py-14 sm:px-14 sm:py-16">
@@ -19,10 +25,9 @@ export default function CTASection() {
       <div className="relative">
         <Reveal>
           <p className="eyebrow !text-[var(--accent-on-deep)]">Let&apos;s build what&apos;s next</p>
-          <h2 className="display h2 mt-4 max-w-[720px]">Your next technology advantage starts here</h2>
+          <h2 className="display h2 mt-4 max-w-[720px]">{title}</h2>
           <p className="mt-5 max-w-[620px] text-[#c9ddd0]">
-            Whether you&apos;re modernizing infrastructure, deploying AI, strengthening security or
-            transforming enterprise operations, our specialists can help design the path forward.
+            {text}
           </p>
           <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
             <Button href="/contact" variant="light">Start a conversation</Button>

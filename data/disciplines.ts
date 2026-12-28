@@ -12,4 +12,6 @@ export const disciplines: { id: string; visual: Solution["visual"]; short: strin
     role: "Protects every layer: networks, infrastructure, data and intelligent systems." },
   { id: "consulting", visual: "strategy", short: "Consulting", name: "Technology Consulting",
     role: "Sets the strategy and architecture that tie each layer to business outcomes." },
+  { id: "project-resource-coordination", visual: "coordination", short: "Projects", name: "Project & Resource Coordination",
+    role: "Coordinates planning, resources, vendors and site support through specialized third-party providers." },
 ];

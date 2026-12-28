@@ -34,8 +34,8 @@ export default function Footer() {
               <Logo tone="light" className="h-12" />
             </Link>
             <p className="mt-5 max-w-[280px] text-sm text-[#b4cdbd]">
-              {site.tagline} Telecommunications, artificial intelligence, IT, cybersecurity and
-              consulting from one technology partner in {site.city}, {site.country}.
+              {site.tagline} Telecommunications, artificial intelligence, IT, cybersecurity,
+              consulting and project coordination from one technology partner in {site.city}, {site.country}.
             </p>
             {site.linkedin && (
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={`${item} mt-5 inline-block`}>

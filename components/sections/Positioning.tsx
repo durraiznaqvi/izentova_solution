@@ -15,7 +15,7 @@ export default function Positioning() {
           <Reveal>
             <p className="mb-7 text-[15.5px] text-[var(--muted)]">
               Izentova Solutions brings together telecommunications, artificial intelligence,
-              enterprise IT, cybersecurity and strategic consulting under one coordinated approach.
+              enterprise IT, cybersecurity, strategic consulting and project and resource coordination services under one coordinated approach.
             </p>
             <div className="rounded-r-[var(--radius)] border-l-4 border-[var(--green)] bg-[var(--soft)] px-7 py-6">
               <p className="text-[15px]">

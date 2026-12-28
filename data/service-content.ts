@@ -7,10 +7,12 @@ export type ServiceContent = {
   description: string;
   heading: string;
   intro: string[];
-  applicationsHeading: string;
-  applications: { sector: string; use: string }[];
-  questionsHeading: string;
-  faqs: { q: string; a: string }[];
+  applicationsHeading?: string;
+  applications?: { sector: string; use: string }[];
+  questionsHeading?: string;
+  faqs?: { q: string; a: string }[];
+  /** Ordered delivery stages, where a service is run as a process. */
+  approach?: string[];
   related: { slug: string; anchor: string; why: string }[];
 };
 
@@ -40,6 +42,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { slug: "it-solutions", anchor: "Cloud and systems integration services", why: "Cloud platforms and integration that cloud-native network functions rely on." },
       { slug: "cybersecurity", anchor: "Network security services", why: "Segmentation, monitoring and protection for the network being modernized." },
       { slug: "artificial-intelligence", anchor: "AI automation for operations", why: "Using operational data to automate repetitive network workflows." },
+      { slug: "project-resource-coordination", anchor: "Project and site coordination", why: "Planning, mobilization and site support for rollout work, through third-party providers." },
     ],
   },
   "artificial-intelligence": {
@@ -95,6 +98,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { slug: "cybersecurity", anchor: "Cybersecurity for cloud and infrastructure", why: "Security designed into infrastructure rather than added afterwards." },
       { slug: "consulting", anchor: "Enterprise architecture consulting", why: "A target architecture and roadmap before large changes." },
       { slug: "artificial-intelligence", anchor: "AI and workflow automation", why: "Building on reliable data and platforms." },
+      { slug: "project-resource-coordination", anchor: "Project and vendor coordination", why: "Coordinating suppliers, resources and schedules around implementation work." },
     ],
   },
   cybersecurity: {
@@ -142,13 +146,35 @@ export const serviceContent: Record<string, ServiceContent> = {
     questionsHeading: "Questions about consulting engagements",
     faqs: [
       { q: "What do we receive at the end?", a: "Typically a current-state view, a target architecture, a prioritized roadmap and the decisions needed to start. The exact deliverables are agreed beforehand." },
-      { q: "Do you only advise, or also build?", a: "Both are possible. The same five disciplines cover strategy, engineering and operations, and you can also take a roadmap to your own teams or other suppliers." },
+      { q: "Do you only advise, or also build?", a: "Both are possible. Our other disciplines cover engineering and operations, and you can also take a roadmap to your own teams or other suppliers." },
       { q: "How is success measured?", a: "Against business measures agreed at the start, such as time to deliver a service, cost to run a system or risk removed." },
     ],
     related: [
       { slug: "artificial-intelligence", anchor: "AI consulting and development", why: "Assessing where AI earns a place on the roadmap." },
       { slug: "it-solutions", anchor: "IT infrastructure modernization", why: "Delivering the foundations the plan depends on." },
       { slug: "cybersecurity", anchor: "Security architecture services", why: "Building risk and regulation into the plan." },
+      { slug: "project-resource-coordination", anchor: "Project and resource coordination", why: "Turning an agreed roadmap into coordinated activity." },
+    ],
+  },
+  "project-resource-coordination": {
+    title: "Project Management & Resource Coordination | Izentova Riyadh",
+    description:
+      "Izentova provides project planning, resource coordination, subcontractor management, vendor management and operational support in Riyadh, Saudi Arabia.",
+    heading: "Project coordination in Riyadh and across Saudi Arabia",
+    intro: [
+      "Izentova supports organizations with structured project coordination, resource planning, subcontractor and vendor management, and site operational support through specialized third-party service providers.",
+    ],
+    approach: [
+      "Project Planning",
+      "Resource Coordination",
+      "Vendor & Subcontractor Alignment",
+      "Operational Monitoring",
+      "Performance Reporting",
+    ],
+    related: [
+      { slug: "consulting", anchor: "Technology strategy and roadmaps", why: "Deciding what to deliver, and in what order." },
+      { slug: "it-solutions", anchor: "IT infrastructure and systems integration", why: "Engineering services for the technology within a project." },
+      { slug: "telecommunications", anchor: "Telecom infrastructure", why: "Network design and integration for connectivity projects." },
     ],
   },
 };

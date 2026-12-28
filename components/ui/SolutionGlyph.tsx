@@ -1,4 +1,4 @@
-import { BrainCircuit, CloudCog, Compass, RadioTower, ShieldLock } from "lucide-react";
+import { BrainCircuit, CloudCog, Compass, RadioTower, ShieldLock, Workflow } from "lucide-react";
 import type { Solution } from "@/data/solutions";
 
 const icons = {
@@ -7,6 +7,7 @@ const icons = {
   infrastructure: CloudCog,
   security: ShieldLock,
   strategy: Compass,
+  coordination: Workflow,
 };
 
 /** The one icon for each service, used wherever a small symbol is needed. */

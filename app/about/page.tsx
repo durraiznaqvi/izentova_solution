@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "@/components/motion/Reveal";
 import PageHero from "@/components/sections/PageHero";
 import CTASection from "@/components/sections/CTASection";
@@ -5,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "About Izentova | Technology Company in Riyadh",
-  "Izentova Solutions is a Riyadh technology company simplifying complex transformation across telecom, AI, IT, cybersecurity and consulting.",
+  "Izentova Solutions is a Riyadh technology company simplifying complex transformation across telecom, AI, IT, cybersecurity, consulting and project coordination.",
   "/about"
 );
 
@@ -57,6 +58,24 @@ export default function AboutPage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap max-w-[760px]">
+          <h2 className="display h2">Six service categories</h2>
+          <p className="mt-5 text-[15.5px] text-[var(--muted)]">
+            Telecommunications, artificial intelligence, IT solutions, cybersecurity, technology
+            consulting and project and resource coordination services.
+          </p>
+          <p className="mt-4 text-[15.5px] text-[var(--muted)]">
+            For coordination work, we provide project planning, resource coordination, subcontractor
+            management and operational support through specialized third-party service providers.
+          </p>
+          <p className="mt-6">
+            <Link href="/solutions/project-resource-coordination" className="arrow-link">
+              Project and resource coordination services
+            </Link>
+          </p>
         </div>
       </section>
       <CTASection />

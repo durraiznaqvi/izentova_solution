@@ -5,7 +5,7 @@ export type Solution = {
   slug: string;
   tagline: string;
   copy: string;
-  visual: "network" | "neural" | "infrastructure" | "security" | "strategy";
+  visual: "network" | "neural" | "infrastructure" | "security" | "strategy" | "coordination";
   heroHeadline: string;
   heroSub: string;
   pageCapabilities: string[];
@@ -136,6 +136,29 @@ export const solutions: Solution[] = [
     metaDescription:
       "Technology consulting from Izentova Solutions: digital strategy, enterprise architecture, transformation roadmaps and operating model design.",
   },
+  {
+    id: "project-resource-coordination",
+    index: "06",
+    name: "Project & Resource Coordination Services",
+    slug: "/solutions/project-resource-coordination",
+    tagline: "Projects planned, resourced and coordinated.",
+    copy: "We provide project planning, resource coordination, subcontractor management and operational support through specialized third-party service providers, ensuring efficient project execution and timely delivery.",
+    visual: "coordination",
+    heroHeadline: "Project & Resource Coordination",
+    heroSub:
+      "We provide project planning, resource coordination, subcontractor management and operational support through specialized third-party service providers, ensuring efficient project execution and timely delivery.",
+    pageCapabilities: [
+      "Project Management & Coordination",
+      "Resource Planning & Coordination",
+      "Subcontractor Management",
+      "Vendor Management",
+      "Site Operations Support",
+      "Project Mobilization Support",
+      "Performance Monitoring & Reporting",
+    ],
+    metaDescription:
+      "Izentova provides project planning, resource coordination, subcontractor management, vendor management and operational support in Riyadh, Saudi Arabia.",
+  },
 ];
 
 export const industries = [
@@ -259,7 +282,7 @@ export const caseStudies: CaseStudy[] = [
 export const faqs = [
   {
     q: "What does Izentova Solutions do?",
-    a: "We engineer technology systems across five disciplines: telecommunications, artificial intelligence, IT solutions, cybersecurity and technology consulting. One partner covers strategy, engineering, infrastructure and operations.",
+    a: "We engineer technology systems across six disciplines: telecommunications, artificial intelligence, IT solutions, cybersecurity, technology consulting and project and resource coordination, the last delivered through specialized third-party service providers. One partner covers strategy, engineering, infrastructure and operations.",
   },
   {
     q: "Can you work with our existing systems?",
@@ -320,5 +343,14 @@ export const focusAreas: Record<string, Record<string, string>> = {
     strategy: "Aligning technology investment with where the organization is heading.",
     architecture: "Enterprise architecture that stays defensible as needs change.",
     roadmaps: "Sequenced plans that move from current state to target state.",
+  },
+  "project-resource-coordination": {
+    "project-management": "Planning, scheduling and coordinating project activities, so that responsibilities, dependencies and milestones are clear to everyone involved.",
+    "resource-planning": "Identifying the people, equipment and services a project needs, and coordinating when and where each is required.",
+    subcontractors: "Coordinating specialized subcontractors: defining scope, aligning schedules and following up on the work assigned to them.",
+    vendors: "Coordinating vendors and suppliers, from requirements and quotations through to delivery follow-up and issue tracking.",
+    "site-operations": "Practical support for day-to-day site activity, including coordination of service providers, access, logistics and records.",
+    mobilization: "Helping a project get started: arranging the resources, providers, documentation and site readiness needed before work begins.",
+    reporting: "Tracking progress against the agreed plan and reporting status, risks and open actions to the people who need them.",
   },
 };

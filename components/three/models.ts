@@ -1,5 +1,5 @@
 /**
- * The five service models plus the two composite scenes, built in code so there
+ * The six service models plus the two composite scenes, built in code so there
  * are no model files to download. Every model stands on y = 0 and fits a
  * radius of about 1.6 units.
  */
@@ -504,8 +504,66 @@ function defense(): Model {
   };
 }
 
+/* Coordination: a planning board linked to teams, resources and vendors, with a milestone track */
+function coordination(): Model {
+  const m = mats();
+  const group = new THREE.Group();
+  mesh(cyl(1.62, 0.12, 64), m.white, group, 0, 0.06);
+
+  // central project board with scheduled work on it
+  const hub = new THREE.Group();
+  hub.position.y = 0.12;
+  group.add(hub);
+  mesh(cyl(0.34, 0.16, 6), m.green, hub, 0, 0.08);
+  mesh(cyl(0.05, 0.7), m.soft, hub, 0, 0.5);
+  const board = new THREE.Group();
+  board.position.y = 1.28;
+  hub.add(board);
+  mesh(box(1.14, 0.82, 0.08), m.white, board);
+  mesh(box(1.14, 0.14, 0.1), m.deep, board, 0, 0.34);
+  [[-0.18, 0.56], [0.06, 0.7], [0.22, 0.44]].forEach(([x, w], i) =>
+    mesh(box(w, 0.1, 0.05, 0.02), i === 1 ? m.glow : m.green, board, x, 0.12 - i * 0.19, 0.06)
+  );
+
+  // a team, a resource stack and a vendor
+  const posts = [V(-1.15, 0.12, -0.35), V(0, 0.12, -1.22), V(1.15, 0.12, -0.35)];
+  posts.forEach((p) => mesh(cyl(0.34, 0.08, 32), m.soft, group, p.x, p.y + 0.04, p.z));
+  for (const [x, z] of [[-0.14, 0.04], [0.14, 0.04], [0, -0.14]]) {
+    mesh(cyl(0.07, 0.2), m.green, group, posts[0].x + x, 0.3, posts[0].z + z);
+    mesh(ball(0.075), m.deep, group, posts[0].x + x, 0.47, posts[0].z + z);
+  }
+  mesh(box(0.22, 0.2, 0.22), m.green, group, posts[1].x - 0.12, 0.3, posts[1].z);
+  mesh(box(0.22, 0.2, 0.22), m.green, group, posts[1].x + 0.12, 0.3, posts[1].z);
+  mesh(box(0.22, 0.2, 0.22), m.deep, group, posts[1].x, 0.5, posts[1].z);
+  mesh(box(0.42, 0.3, 0.3), m.green, group, posts[2].x, 0.35, posts[2].z);
+  mesh(box(0.48, 0.08, 0.36), m.deep, group, posts[2].x, 0.54, posts[2].z);
+
+  const links = posts.map((p) =>
+    tube([V(p.x, 0.62, p.z), V(p.x * 0.55, 1.5, p.z * 0.55), V(p.x * 0.12, 1.3, p.z * 0.12 - 0.08)], 0.018, m.soft, group)
+  );
+  const flow = pulses(links, 0.055, group, 0.3);
+
+  // milestones across the front
+  const stops = [-0.96, -0.48, 0, 0.48, 0.96];
+  const track: [THREE.Vector3, THREE.Vector3][] = [[V(-0.96, 0.17, 0.95), V(0.96, 0.17, 0.95)]];
+  struts(track, 0.03, m.green, group);
+  const flags = stops.map((x, i) => mesh(cyl(0.11, 0.1, 24), i < 3 ? m.green : m.soft, group, x, 0.18, 0.95));
+  const marker = mesh(ball(0.09), m.glow, group, -0.96, 0.34, 0.95);
+
+  return {
+    group,
+    update(t, energy) {
+      board.position.y = 1.28 + Math.sin(t * 1.1) * 0.035;
+      flow(t * (1 + energy));
+      const at = (t * 0.18 * (1 + energy)) % 1;
+      marker.position.x = -0.96 + at * 1.92;
+      flags.forEach((f, i) => f.scale.setScalar(Math.abs(marker.position.x - stops[i]) < 0.14 ? 1.3 : 1));
+    },
+  };
+}
+
 export const builders: Record<Kind | Art, () => Model> = {
-  network: telecom, neural, infrastructure, security, strategy,
+  network: telecom, neural, infrastructure, security, strategy, coordination,
   "ai-core": aiCore, "net-map": netMap, defense,
 };
 
@@ -517,7 +575,7 @@ export type SceneModel = Model & {
   setActive?: (i: number) => void;
 };
 
-/** Five discipline models on plinths, linked through a shared core. */
+/** Discipline models on plinths, linked through a shared core. */
 export function composite(order: Kind[], variant: "hero" | "diagram"): SceneModel {
   const m = mats();
   const group = new THREE.Group();

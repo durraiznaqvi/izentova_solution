@@ -56,7 +56,7 @@ export default function Ecosystem() {
             active={active}
             onHover={setActive}
             onSelect={(i) => router.push(`/solutions/${disciplines[i].id}`)}
-            label={`3D network diagram of the five disciplines, showing ${disciplines[active].name}`}
+            label={`3D network diagram of the six disciplines, showing ${disciplines[active].name}`}
             className="order-1 aspect-[1/0.8] w-full rounded-[24px] border border-[var(--line)] bg-[radial-gradient(90%_90%_at_50%_30%,#fff,var(--mint))] lg:order-2"
           />
         </div>

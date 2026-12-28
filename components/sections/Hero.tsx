@@ -24,7 +24,7 @@ export default function Hero() {
           </h1>
           <p className="lead mt-6 max-w-[520px]">
             Izentova is a Riyadh technology company delivering telecommunications, artificial
-            intelligence, enterprise IT, cybersecurity and consulting as one secure, connected
+            intelligence, enterprise IT, cybersecurity, consulting and project coordination as one secure, connected
             system.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -44,7 +44,7 @@ export default function Hero() {
         <Stage
           kind="hero"
           order={disciplines.map((d) => d.visual)}
-          label="3D model of five connected technology disciplines around a shared core"
+          label="3D model of six connected service disciplines around a shared core"
           className="aspect-[1/0.92] w-full lg:-mr-4 lg:w-[calc(100%+1rem)]"
           fallback={<div className="mx-auto max-w-[520px]"><HeroSystem /></div>}
           labels={disciplines.map((d) => (

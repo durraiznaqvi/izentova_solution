@@ -29,14 +29,14 @@ and `mark-green.png`; the original cyan artwork is kept alongside them.
 
 ## 3D visuals
 
-Built with Three.js in `components/three/` (`models.ts` holds the five service models, built in
+Built with Three.js in `components/three/` (`models.ts` holds the six service models, built in
 code; `engine.ts` shares one WebGL context between views; `Stage.tsx` lazy-loads them). Views pause
 off screen, hold still for reduced-motion users and fall back to icons or a flat diagram without
 WebGL. Small icons are Lucide SVGs (`components/ui/SolutionGlyph.tsx`).
 
 ## Pages
 
-`/`, `/solutions`, five `/solutions/[slug]` pages, `/industries`, `/about`, `/case-studies`,
+`/`, `/solutions`, six `/solutions/[slug]` pages, `/industries`, `/about`, `/case-studies`,
 `/insights`, `/careers`, `/contact`, `/privacy`, `/terms`.
 
 ## Contact form setup

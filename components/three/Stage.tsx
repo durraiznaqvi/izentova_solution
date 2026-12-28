@@ -113,7 +113,7 @@ export default function Stage({ kind, order, label, className = "", active = -1,
 
   // service models can show their icon while loading; artwork has its own fallback
   const glyph =
-    kind === "network" || kind === "neural" || kind === "infrastructure" || kind === "security" || kind === "strategy"
+    kind === "network" || kind === "neural" || kind === "infrastructure" || kind === "security" || kind === "strategy" || kind === "coordination"
       ? kind
       : null;
 

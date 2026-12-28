@@ -1,5 +1,5 @@
 import {
-  AppWindow, Blocks, Bot, Brain, Cable, ClipboardCheck, Cloud, CloudCheck, FingerprintPattern, Headset,
+  AppWindow, Blocks, ChartColumn, ClipboardList, Handshake, HardHat, MapPinned, Truck, UsersRound, Bot, Brain, Cable, ClipboardCheck, Cloud, CloudCheck, FingerprintPattern, Headset,
   Lightbulb, MessagesSquare, MonitorCog, Network, Radar, Radio, RadioTower, RefreshCw, Route,
   ScanEye, Server, Shield, ShieldCheck, Sparkles, Target, Workflow, type LucideIcon,
 } from "lucide-react";
@@ -32,6 +32,13 @@ const icons: Record<string, LucideIcon> = {
   "consulting/strategy": Target,
   "consulting/architecture": Blocks,
   "consulting/roadmaps": Route,
+  "project-resource-coordination/project-management": ClipboardList,
+  "project-resource-coordination/resource-planning": UsersRound,
+  "project-resource-coordination/subcontractors": HardHat,
+  "project-resource-coordination/vendors": Handshake,
+  "project-resource-coordination/site-operations": MapPinned,
+  "project-resource-coordination/mobilization": Truck,
+  "project-resource-coordination/reporting": ChartColumn,
 };
 
 export default function FocusIcon({ area }: { area: string }) {

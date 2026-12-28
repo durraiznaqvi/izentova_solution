@@ -73,6 +73,20 @@ export const solutionsMenu: NavCategory[] = [
       { label: "Transformation Roadmaps", href: "/solutions/consulting#roadmaps" },
     ],
   },
+  {
+    label: "Project & Resource Coordination",
+    href: "/solutions/project-resource-coordination",
+    description: "Project planning and site support through specialized third-party providers.",
+    links: [
+      { label: "Project Management & Coordination", href: "/solutions/project-resource-coordination#project-management" },
+      { label: "Resource Planning & Coordination", href: "/solutions/project-resource-coordination#resource-planning" },
+      { label: "Subcontractor Management", href: "/solutions/project-resource-coordination#subcontractors" },
+      { label: "Vendor Management", href: "/solutions/project-resource-coordination#vendors" },
+      { label: "Site Operations Support", href: "/solutions/project-resource-coordination#site-operations" },
+      { label: "Project Mobilization Support", href: "/solutions/project-resource-coordination#mobilization" },
+      { label: "Performance Monitoring & Reporting", href: "/solutions/project-resource-coordination#reporting" },
+    ],
+  },
 ];
 
 export const primaryNav: NavLink[] = [
