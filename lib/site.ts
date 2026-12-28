@@ -1,0 +1,12 @@
+/** Single source of truth for company details used across the site. */
+export const site = {
+  name: "Izentova Solutions",
+  url: "https://izentova.com",
+  tagline: "Engineering the Intelligent Future.",
+  email: "contact@izentova.com",
+  phone: "+966 50 334 6039",
+  phoneHref: "tel:+966503346039",
+  address: ["201, Omer bin Abdulaziz", "Al Zehra Dist., Riyadh 12211", "Saudi Arabia"],
+  /** Add the company page URL to show the LinkedIn link in the footer. */
+  linkedin: "",
+};

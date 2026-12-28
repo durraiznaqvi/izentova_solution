@@ -1,0 +1,23 @@
+# Optional hardening for the CURRENT static site on Apache. NOT applied automatically.
+# Back up the existing .htaccess, add these lines to it, then check the site still loads.
+# Not needed once the new Next.js site is live: it sends its own headers.
+
+Options -Indexes
+# TraceEnable cannot be set in .htaccess: ask the host to set "TraceEnable Off".
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # framing only: a full script policy was not tested against the current pages
+  Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+</IfModule>
