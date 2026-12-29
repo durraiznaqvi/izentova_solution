@@ -10,10 +10,9 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
       <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div>
           <p className="eyebrow">{page ? "Contact our Riyadh office" : "Get in touch"}</p>
-          <Title className={`display mt-4 ${page ? "h1" : "h2"}`}>Let&apos;s engineer what&apos;s next</Title>
+          <Title className={`display mt-4 ${page ? "h1" : "h2"}`}>Talk to us about your requirement</Title>
           <p className="mt-5 max-w-[400px] text-[var(--muted)]">
-            Tell us about the problem you&apos;re solving. A specialist from the relevant discipline
-            will follow up, typically within one business day.
+            Tell us what you need: a network, a project, a piece of software or a task to automate.
           </p>
           <dl className="mt-9 space-y-5 text-[15px]">
             <div>

@@ -1,7 +1,8 @@
+import { focusAreas, solutions } from "@/data/solutions";
+
 export type NavLink = {
   label: string;
   href: string;
-  description?: string;
 };
 
 export type NavCategory = {
@@ -11,86 +12,53 @@ export type NavCategory = {
   links: NavLink[];
 };
 
-export const solutionsMenu: NavCategory[] = [
-  {
-    label: "Telecommunications",
-    href: "/solutions/telecommunications",
-    description: "Networks and connectivity for a hyper-connected world.",
-    links: [
-      { label: "Telecom Infrastructure", href: "/solutions/telecommunications#infrastructure" },
-      { label: "OSS/BSS Solutions", href: "/solutions/telecommunications#oss-bss" },
-      { label: "Network Modernization", href: "/solutions/telecommunications#modernization" },
-      { label: "5G & Connectivity", href: "/solutions/telecommunications#5g" },
-      { label: "Telecom Automation", href: "/solutions/telecommunications#automation" },
-    ],
+const labels: Record<string, Record<string, string>> = {
+  telecommunications: {
+    infrastructure: "Network Infrastructure",
+    transformation: "Network Transformation",
+    planning: "Network Planning & Coordination",
+    connectivity: "Connectivity Solutions",
+    integration: "Telecom Systems Integration",
+    operations: "Network Operations Support",
+    implementation: "Project Implementation Support",
   },
-  {
-    label: "Artificial Intelligence",
-    href: "/solutions/artificial-intelligence",
-    description: "Enterprise data and workflows, turned into intelligent systems.",
-    links: [
-      { label: "AI Strategy", href: "/solutions/artificial-intelligence#strategy" },
-      { label: "Generative AI", href: "/solutions/artificial-intelligence#generative-ai" },
-      { label: "AI Automation", href: "/solutions/artificial-intelligence#automation" },
-      { label: "Machine Learning", href: "/solutions/artificial-intelligence#ml" },
-      { label: "Intelligent Assistants", href: "/solutions/artificial-intelligence#assistants" },
-      { label: "Computer Vision", href: "/solutions/artificial-intelligence#vision" },
-    ],
+  "project-resource-coordination": {
+    "project-management": "Project Management & Coordination",
+    "resource-planning": "Resource Planning & Coordination",
+    subcontractors: "Subcontractor Management",
+    vendors: "Vendor Management",
+    "site-operations": "Site Operations Support",
+    mobilization: "Project Mobilization Support",
+    reporting: "Performance Monitoring & Reporting",
   },
-  {
-    label: "IT Solutions",
-    href: "/solutions/it-solutions",
-    description: "Resilient technology foundations for complex organizations.",
-    links: [
-      { label: "Enterprise IT", href: "/solutions/it-solutions#enterprise-it" },
-      { label: "Cloud Infrastructure", href: "/solutions/it-solutions#cloud" },
-      { label: "Managed Services", href: "/solutions/it-solutions#managed-services" },
-      { label: "Systems Integration", href: "/solutions/it-solutions#integration" },
-      { label: "Application Development", href: "/solutions/it-solutions#applications" },
-    ],
+  "software-digital-development": {
+    websites: "Website Development",
+    mobile: "Mobile App Development",
+    custom: "Custom Software Development",
   },
-  {
-    label: "Cybersecurity",
-    href: "/solutions/cybersecurity",
-    description: "Security engineered into every layer of the enterprise.",
-    links: [
-      { label: "Security Assessment", href: "/solutions/cybersecurity#assessment" },
-      { label: "SOC & Monitoring", href: "/solutions/cybersecurity#soc" },
-      { label: "Network Security", href: "/solutions/cybersecurity#network-security" },
-      { label: "Cloud Security", href: "/solutions/cybersecurity#cloud-security" },
-      { label: "Identity & Access", href: "/solutions/cybersecurity#iam" },
-      { label: "Security Consulting", href: "/solutions/cybersecurity#consulting" },
-    ],
+  "artificial-intelligence": {
+    chatbots: "AI Chatbots",
+    "voice-agents": "AI Voice & Call Agents",
+    "machine-learning": "Machine Learning Solutions",
+    "computer-vision": "Computer Vision Solutions",
   },
-  {
-    label: "Consulting",
-    href: "/solutions/consulting",
-    description: "Connecting technology investment to measurable transformation.",
-    links: [
-      { label: "Digital Transformation", href: "/solutions/consulting#transformation" },
-      { label: "Technology Strategy", href: "/solutions/consulting#strategy" },
-      { label: "Architecture Advisory", href: "/solutions/consulting#architecture" },
-      { label: "Transformation Roadmaps", href: "/solutions/consulting#roadmaps" },
-    ],
-  },
-  {
-    label: "Project & Resource Coordination",
-    href: "/solutions/project-resource-coordination",
-    description: "Project planning and site support through specialized third-party providers.",
-    links: [
-      { label: "Project Management & Coordination", href: "/solutions/project-resource-coordination#project-management" },
-      { label: "Resource Planning & Coordination", href: "/solutions/project-resource-coordination#resource-planning" },
-      { label: "Subcontractor Management", href: "/solutions/project-resource-coordination#subcontractors" },
-      { label: "Vendor Management", href: "/solutions/project-resource-coordination#vendors" },
-      { label: "Site Operations Support", href: "/solutions/project-resource-coordination#site-operations" },
-      { label: "Project Mobilization Support", href: "/solutions/project-resource-coordination#mobilization" },
-      { label: "Performance Monitoring & Reporting", href: "/solutions/project-resource-coordination#reporting" },
-    ],
-  },
-];
+};
+
+const descriptions: Record<string, string> = {
+  telecommunications: "Network infrastructure, connectivity and implementation support.",
+  "project-resource-coordination": "Project planning and site support through specialized third-party providers.",
+  "software-digital-development": "Websites, mobile apps and custom software.",
+  "artificial-intelligence": "Chatbots, voice agents, machine learning and computer vision.",
+};
+
+export const solutionsMenu: NavCategory[] = solutions.map((s) => ({
+  label: s.name,
+  href: s.slug,
+  description: descriptions[s.id],
+  links: Object.keys(focusAreas[s.id]).map((id) => ({ label: labels[s.id][id], href: `${s.slug}#${id}` })),
+}));
 
 export const primaryNav: NavLink[] = [
-  { label: "Industries", href: "/industries" },
   { label: "Company", href: "/about" },
   { label: "Work", href: "/case-studies" },
   { label: "Insights", href: "/insights" },

@@ -3,8 +3,8 @@ import Button from "@/components/ui/Button";
 import { site } from "@/lib/site";
 
 export default function CTASection({
-  title = "Your next technology advantage starts here",
-  text = "Whether you're modernizing infrastructure, deploying AI, strengthening security or transforming enterprise operations, our specialists can help design the path forward.",
+  title = "Tell us what needs to get done",
+  text = "A network to plan, a project to coordinate, software to build or a task to automate: send us the details and we will talk it through.",
 }: {
   title?: string;
   text?: string;
@@ -24,7 +24,7 @@ export default function CTASection({
       </svg>
       <div className="relative">
         <Reveal>
-          <p className="eyebrow !text-[var(--accent-on-deep)]">Let&apos;s build what&apos;s next</p>
+          <p className="eyebrow !text-[var(--accent-on-deep)]">Start an enquiry</p>
           <h2 className="display h2 mt-4 max-w-[720px]">{title}</h2>
           <p className="mt-5 max-w-[620px] text-[#c9ddd0]">
             {text}

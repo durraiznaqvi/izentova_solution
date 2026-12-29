@@ -167,7 +167,7 @@ export const termsOfService: LegalDoc = {
       id: "about",
       title: "About Izentova",
       blocks: [
-        "Izentova Solutions is a business based in Riyadh, Saudi Arabia, presenting services in telecommunications, artificial intelligence, IT solutions, cybersecurity, consulting, and project and resource coordination.",
+        "Izentova Solutions is a business based in Riyadh, Saudi Arabia, presenting services in telecommunications, project and resource coordination, software and digital development, and AI and intelligent automation.",
         "[[registered legal name, legal form, Commercial Registration number and, if applicable, VAT registration number]]",
         "Address: 201, Omer bin Abdulaziz, Al Zehra Dist., Riyadh 12211, Saudi Arabia. Email: contact@izentova.com. Telephone: +966 50 334 6039.",
       ],

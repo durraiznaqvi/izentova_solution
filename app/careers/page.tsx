@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Careers",
-  "Careers at Izentova Solutions in Riyadh: work on telecommunications, AI, IT infrastructure and cybersecurity systems.",
+  "Careers at Izentova Solutions in Riyadh: work in telecommunications, project coordination, software and AI.",
   "/careers"
 );
 
@@ -30,8 +30,8 @@ export default function CareersPage() {
     <>
       <PageHero
         label="Careers"
-        title="Build the systems that run the next decade"
-        sub="We don't have open roles listed at the moment. If you work in telecommunications, AI, IT infrastructure or cybersecurity and think you'd be a strong fit, we'd still like to hear from you."
+        title="Careers at Izentova"
+        sub="We don't have open roles listed at the moment. If you work in telecommunications, project coordination, software or AI and think you'd be a strong fit, we'd still like to hear from you."
         action="Get in touch"
       />
       <section className="section section-soft">

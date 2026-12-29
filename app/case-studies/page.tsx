@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Website and App Projects | Izentova Case Studies",
-  "Website and app projects from Izentova Solutions, plus AI, telecommunications and cybersecurity engagement areas.",
+  "Website and mobile app projects designed and built by Izentova Solutions.",
   "/case-studies"
 );
 
@@ -14,9 +14,9 @@ export default function CaseStudiesPage() {
     <>
       <PageHero
         crumb="Case Studies"
-        label="Selected impact"
-        title="Work engineered across the technology stack"
-        sub="Recent website and app projects, followed by further engagement areas where details are shared with prospective clients under confidentiality terms."
+        label="Our work"
+        title="Website and app projects"
+        sub="Recent work from our software and digital development service."
       />
       <CaseStudies intro={false} />
       <CTASection />

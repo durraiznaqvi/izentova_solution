@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Hero from "@/components/sections/Hero";
-import Positioning from "@/components/sections/Positioning";
-import Stats from "@/components/sections/Stats";
-import ServiceCards from "@/components/sections/ServiceCards";
-import Ecosystem from "@/components/sections/Ecosystem";
-import TechEcosystem from "@/components/sections/TechEcosystem";
-import WhyIzentova from "@/components/sections/WhyIzentova";
-import Industries from "@/components/sections/Industries";
-import Transformation from "@/components/sections/Transformation";
+import Pillars from "@/components/sections/Pillars";
+import HowWeWork from "@/components/sections/HowWeWork";
 import CaseStudies from "@/components/sections/CaseStudies";
 import CTASection from "@/components/sections/CTASection";
 import Faq from "@/components/sections/Faq";
 import ContactSection from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = pageMetadata(
-  "IT Solutions Company in Riyadh, Saudi Arabia | Izentova",
-  "Izentova Solutions delivers enterprise IT, AI, cybersecurity, telecommunications and technology consulting services in Riyadh, Saudi Arabia.",
+  "Telecom, Project Coordination, Software & AI | Izentova",
+  "Riyadh company focused on telecommunications, project and resource coordination, software development and practical AI for businesses in Saudi Arabia.",
   "/"
 );
 
@@ -24,17 +18,11 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Positioning />
-      <Stats />
-      <ServiceCards />
-      <Ecosystem />
-      <TechEcosystem />
-      <WhyIzentova />
-      <Industries />
-      <Transformation />
+      <Pillars />
+      <HowWeWork />
       <CaseStudies />
-      <CTASection />
       <Faq />
+      <CTASection />
       <ContactSection />
     </>
   );

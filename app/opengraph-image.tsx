@@ -72,7 +72,7 @@ export default async function OGImage() {
           IZENTOVA
         </div>
         <div style={{ marginTop: 20, color: "#165d31", fontSize: 30 }}>
-          Engineering the Intelligent Future.
+          Technology Solutions. Practical Execution.
         </div>
       </div>
     ),

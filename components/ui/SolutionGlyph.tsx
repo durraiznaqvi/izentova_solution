@@ -1,12 +1,10 @@
-import { BrainCircuit, CloudCog, Compass, RadioTower, ShieldLock, Workflow } from "lucide-react";
+import { BrainCircuit, CodeXml, RadioTower, Workflow } from "lucide-react";
 import type { Solution } from "@/data/solutions";
 
 const icons = {
   network: RadioTower,
   neural: BrainCircuit,
-  infrastructure: CloudCog,
-  security: ShieldLock,
-  strategy: Compass,
+  software: CodeXml,
   coordination: Workflow,
 };
 

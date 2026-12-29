@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Reveal from "@/components/motion/Reveal";
+import AiFlow from "@/components/visualizations/AiFlow";
+import DeliveryModel from "@/components/visualizations/DeliveryModel";
+import NetworkDiagram from "@/components/visualizations/NetworkDiagram";
+import ProjectShots from "@/components/visualizations/ProjectShots";
 import PageHero from "@/components/sections/PageHero";
 import CTASection from "@/components/sections/CTASection";
 import SectionHead from "@/components/ui/SectionHead";
@@ -40,8 +43,14 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   const areas = solutionsMenu.find((c) => c.href === solution.slug)?.links ?? [];
 
   const isCoordination = solution.id === "project-resource-coordination";
-  const shortName =
-    solution.id === "it-solutions" ? "IT" : solution.name.toLowerCase().replace("artificial intelligence", "AI");
+  const visual =
+    solution.visual === "software" ? (
+      <div className="mx-auto w-full max-w-[480px]"><ProjectShots /></div>
+    ) : (
+      <div data-tilt className="art mx-auto w-full max-w-[480px] rounded-[24px] p-2">
+        <Stage kind={solution.visual} label={`3D model representing ${solution.name}`} className="aspect-[1/0.9] w-full" fallback={solution.visual === "coordination" ? <NetworkDiagram /> : undefined} />
+      </div>
+    );
 
   return (
     <>
@@ -59,27 +68,27 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       <PageHero
         crumbs={[
           { label: "Home", href: "/" },
-          { label: "Solutions", href: "/solutions" },
+          { label: "Services", href: "/solutions" },
           { label: solution.name },
         ]}
         label={solution.name}
         title={solution.heroHeadline.replace(/\.$/, "")}
         sub={solution.heroSub}
-        action="Talk to an expert"
-        visual={
-          <div data-tilt className="art mx-auto w-full max-w-[480px] rounded-[24px] p-2">
-            <Stage kind={solution.visual} label={`3D model representing ${solution.name}`} className="aspect-[1/0.9] w-full" />
-          </div>
-        }
+        action="Send an enquiry"
+        visual={visual}
       />
 
       <section className="section">
         <div className="wrap">
-          <div className="max-w-[760px]">
-            <h2 className="display h2">{content.heading}</h2>
-            {content.intro.map((p) => (
-              <p key={p} className="mt-5 text-[15.5px] text-[var(--muted)]">{p}</p>
-            ))}
+          <div className={isCoordination || solution.visual === "neural" ? "grid items-start gap-10 lg:grid-cols-2 lg:gap-16" : ""}>
+            <div className="max-w-[760px]">
+              <h2 className="display h2">{content.heading}</h2>
+              {content.intro.map((p) => (
+                <p key={p} className="mt-5 text-[15.5px] text-[var(--muted)]">{p}</p>
+              ))}
+            </div>
+            {isCoordination && <DeliveryModel />}
+            {solution.visual === "neural" && <AiFlow />}
           </div>
         </div>
       </section>
@@ -89,7 +98,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           <SectionHead eyebrow="Focus areas" title={isCoordination ? "Our services" : "What we deliver"}>
             {isCoordination
               ? "Seven services, delivered through specialized third-party service providers."
-              : "Every engagement begins with the outcome you need, then works backward through architecture, integration and operations."}
+              : "The scope of each engagement is agreed around what you need."}
           </SectionHead>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {areas.map((area) => {
@@ -106,76 +115,50 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      {content.approach ? (
-        <section className="section">
-          <div className="wrap">
-            <SectionHead eyebrow="How we work" title="Our approach">
-              Five stages, from the first plan to regular reporting.
-            </SectionHead>
-            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {content.approach.map((step, i) => (
-                <li key={step} className="card last:sm:max-lg:col-span-2">
-                  <span className="display mb-4 block text-[28px] leading-none text-[var(--green)]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="!mb-0 !text-[17px]">{step}</h3>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : (
-        <section className="section">
-          <div className="wrap">
-            <SectionHead eyebrow="Capabilities" title="Full scope">
-              Engineered, not templated: built to fit how your organization actually runs.
-            </SectionHead>
-            <Reveal>
-              <ul className="hairline sm:grid-cols-2">
-                {solution.pageCapabilities.map((cap) => (
-                  <li key={cap} className="flex items-center gap-3 px-6 py-5 text-[15px] font-semibold text-[var(--ink)]">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--green)]" aria-hidden="true" />
-                    {cap}
-                  </li>
-                ))}
-                {solution.pageCapabilities.length % 2 === 1 && <li aria-hidden="true" className="hidden sm:block" />}
-              </ul>
-            </Reveal>
-  
-          </div>
-        </section>
-      )}
-
-      {content.applications && (
-        <section className="section section-soft">
-          <div className="wrap">
-            <h2 className="display h2 mb-10">{content.applicationsHeading}</h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {content.applications.map((a) => (
-                <div key={a.sector} className="card">
-                  <h3>{a.sector}</h3>
-                  <p className="!mb-0">{a.use}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-8">
-              <Link href="/industries" className="arrow-link">Technology solutions by industry</Link>
-            </p>
-          </div>
-        </section>
-      )}
-
-      <section className={content.applications ? "section" : "section section-soft"}>
+      <section className="section">
         <div className="wrap">
-          {content.faqs && (
-            <div className="mb-16">
-              <h2 className="display h2 mb-8">{content.questionsHeading}</h2>
-              <FaqList items={content.faqs} name={`faq-${solution.id}`} />
-            </div>
+          <SectionHead eyebrow="How we work" title="Our approach">
+            Five stages, adjusted to the size of the work.
+          </SectionHead>
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {content.approach.map((step, i) => (
+              <li key={step} className="card last:sm:max-lg:col-span-2">
+                <span className="display mb-4 block text-[28px] leading-none text-[var(--green)]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="!mb-0 !text-[17px]">{step}</h3>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="wrap">
+          <h2 className="display h2 mb-10">{content.applicationsHeading}</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {content.applications.map((a) => (
+              <div key={a.sector} className="card">
+                <h3>{a.sector}</h3>
+                <p className="!mb-0">{a.use}</p>
+              </div>
+            ))}
+          </div>
+          {solution.visual === "software" && (
+            <p className="mt-8"><Link href="/case-studies" className="arrow-link">See our website and app projects</Link></p>
           )}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="mb-16">
+            <h2 className="display h2 mb-8">{content.questionsHeading}</h2>
+            <FaqList items={content.faqs} name={`faq-${solution.id}`} />
+          </div>
 
           <h2 className="mb-6 text-xl">Related services</h2>
-          <div className={`grid gap-6 ${content.related.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+          <div className="grid gap-6 md:grid-cols-2">
             {content.related.map((r) => (
               <Link key={r.slug} href={`/solutions/${r.slug}`} className="card card-hover">
                 <h3>{r.anchor}</h3>
@@ -184,16 +167,12 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             ))}
           </div>
           <p className="mt-10">
-            <Button href="/contact">{isCoordination ? "Discuss your requirements" : `Discuss your ${shortName} project`}</Button>
+            <Button href="/contact">Discuss your requirements</Button>
           </p>
         </div>
       </section>
 
-      {isCoordination ? (
-        <CTASection title="Need support coordinating your next project?" text="Contact Izentova to discuss your requirements." />
-      ) : (
-        <CTASection />
-      )}
+      <CTASection title="Have a requirement in mind?" text="Contact Izentova to discuss it." />
     </>
   );
 }

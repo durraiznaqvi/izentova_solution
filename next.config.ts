@@ -55,7 +55,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/solutions/technology-consulting", destination: "/solutions/consulting", permanent: true },
+      // services folded into the four pillars; temporary until management confirms none returns
+      { source: "/solutions/it-solutions", destination: "/solutions/software-digital-development", permanent: false },
+      { source: "/solutions/cybersecurity", destination: "/solutions", permanent: false },
+      { source: "/solutions/consulting", destination: "/solutions", permanent: false },
+      { source: "/solutions/technology-consulting", destination: "/solutions", permanent: false },
       { source: "/privacy", destination: "/privacy-policy", permanent: true },
     ];
   },

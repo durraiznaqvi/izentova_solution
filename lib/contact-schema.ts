@@ -2,11 +2,9 @@
 
 export const services = [
   "Telecommunications",
-  "Artificial Intelligence",
-  "IT Solutions",
-  "Cybersecurity",
-  "Technology Consulting",
-  "Project & Resource Coordination Services",
+  "Project & Resource Coordination",
+  "Software & Digital Development",
+  "AI & Intelligent Automation",
   "Other",
 ] as const;
 

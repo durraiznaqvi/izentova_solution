@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 const company = [
   { label: "About", href: "/about" },
-  { label: "Industries", href: "/industries" },
+  { label: "Sectors", href: "/industries" },
   { label: "Work", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
   { label: "Careers", href: "/careers" },
@@ -34,8 +34,8 @@ export default function Footer() {
               <Logo tone="light" className="h-12" />
             </Link>
             <p className="mt-5 max-w-[280px] text-sm text-[#b4cdbd]">
-              {site.tagline} Telecommunications, artificial intelligence, IT, cybersecurity,
-              consulting and project coordination from one technology partner in {site.city}, {site.country}.
+              {site.tagline} Telecommunications, project and resource coordination, software development and AI
+              from {site.city}, {site.country}.
             </p>
             {site.linkedin && (
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={`${item} mt-5 inline-block`}>
@@ -56,7 +56,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className={heading}>Solutions</h2>
+            <h2 className={heading}>Services</h2>
             <ul className="space-y-2.5">
               {solutions.map((s) => (
                 <li key={s.id}>

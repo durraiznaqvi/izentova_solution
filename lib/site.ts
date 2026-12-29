@@ -2,7 +2,7 @@
 export const site = {
   name: "Izentova Solutions",
   url: "https://izentova.com",
-  tagline: "Engineering the Intelligent Future.",
+  tagline: "Technology Solutions. Practical Execution.",
   email: "contact@izentova.com",
   phone: "+966 50 334 6039",
   phoneHref: "tel:+966503346039",

@@ -68,7 +68,7 @@ export default function Header() {
             onMouseEnter={() => setMegaOpen(true)}
             onClick={() => setMegaOpen((v) => !v)}
           >
-            Solutions <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            Services <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           {primaryNav.map((link) => (
             <Link
@@ -106,7 +106,7 @@ export default function Header() {
           id="mega-menu"
           className="absolute inset-x-0 top-full hidden border-y border-[var(--line)] bg-white shadow-[0_30px_50px_-30px_rgba(16,69,35,0.3)] min-[1080px]:block"
         >
-          <div className="wrap grid grid-cols-6 gap-5 py-9">
+          <div className="wrap grid grid-cols-4 gap-8 py-9">
             {solutionsMenu.map((cat) => (
               <div key={cat.label}>
                 <Link
@@ -144,7 +144,7 @@ export default function Header() {
           className="max-h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-[var(--line)] bg-white min-[1080px]:hidden"
         >
           <nav aria-label="Mobile" className="wrap py-6">
-            <p className="eyebrow mb-2">Solutions</p>
+            <p className="eyebrow mb-2">Services</p>
             <ul>
               {solutionsMenu.map((cat) => (
                 <li key={cat.label}>
