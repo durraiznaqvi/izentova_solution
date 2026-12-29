@@ -5,8 +5,8 @@ import CTASection from "@/components/sections/CTASection";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Services: Telecom, Projects, Software & AI | Izentova",
-  "Izentova's four services from Riyadh: telecommunications, project and resource coordination, software and digital development, and AI automation.",
+  "Services: Projects, Digital, Construction, Telecom | Izentova",
+  "Izentova's four divisions from Riyadh: project management and operational support, digital and technology solutions, construction and technical services, and telecommunications infrastructure.",
   "/solutions"
 );
 
@@ -16,8 +16,8 @@ export default function SolutionsPage() {
       <PageHero
         crumb="Services"
         label="Services"
-        title="Four services, one focus on execution"
-        sub="Telecommunications and project coordination lead our work, supported by software development and practical AI."
+        title="Four divisions, one focus on execution"
+        sub="Project management and operational support, digital technology, construction and technical services, and telecom infrastructure."
       />
       <Pillars />
       <HowWeWork />

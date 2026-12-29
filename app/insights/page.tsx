@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Insights",
-  "Notes from Izentova Solutions on telecommunications, project coordination, software and AI.",
+  "Notes from Izentova Solutions on project management, digital technology, construction and telecom.",
   "/insights"
 );
 

@@ -9,9 +9,9 @@ import JsonLd from "@/components/seo/JsonLd";
 import Analytics from "@/components/analytics/Analytics";
 import { solutions } from "@/data/solutions";
 
-const title = "Izentova Solutions | Telecom, Projects, Software & AI";
+const title = "Izentova Solutions | Projects, Digital, Construction & Telecom";
 const description =
-  "Izentova Solutions is a Riyadh company focused on telecommunications, project and resource coordination, software development and practical AI.";
+  "Izentova Solutions is a Riyadh company working in project management, digital technology, construction and technical services, and telecom infrastructure.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

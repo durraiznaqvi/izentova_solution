@@ -79,7 +79,7 @@ export default function Stage({ kind, label, className = "", fallback }: Props) 
   }, [kind]);
 
   // service models can show their icon while loading; artwork has its own fallback
-  const glyph = kind === "net-map" ? null : kind;
+  const glyph = kind === "net-map" ? null : kind === "neural" ? "software" : kind;
 
   return (
     <div ref={host} className={`stage ${className}`} data-state={state}>

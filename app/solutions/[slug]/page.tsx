@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AiFlow from "@/components/visualizations/AiFlow";
 import DeliveryModel from "@/components/visualizations/DeliveryModel";
+import StructureDiagram from "@/components/visualizations/StructureDiagram";
 import NetworkDiagram from "@/components/visualizations/NetworkDiagram";
 import ProjectShots from "@/components/visualizations/ProjectShots";
 import PageHero from "@/components/sections/PageHero";
@@ -10,8 +11,7 @@ import CTASection from "@/components/sections/CTASection";
 import SectionHead from "@/components/ui/SectionHead";
 import FocusIcon from "@/components/ui/FocusIcon";
 import Stage from "@/components/three/Stage";
-import { focusAreas, solutions } from "@/data/solutions";
-import { solutionsMenu } from "@/data/nav";
+import { solutions } from "@/data/solutions";
 import { pageMetadata } from "@/lib/metadata";
 import JsonLd from "@/components/seo/JsonLd";
 import FaqList from "@/components/ui/FaqList";
@@ -40,15 +40,21 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   if (!solution) notFound();
   const content = serviceContent[solution.id];
 
-  const areas = solutionsMenu.find((c) => c.href === solution.slug)?.links ?? [];
+  const { areas } = solution;
 
   const isCoordination = solution.id === "project-resource-coordination";
+  const isDigital = solution.id === "software-digital-development";
   const visual =
-    solution.visual === "software" ? (
-      <div className="mx-auto w-full max-w-[480px]"><ProjectShots /></div>
+    solution.visual === "construction" ? (
+      <div className="mx-auto w-full max-w-[480px]"><StructureDiagram /></div>
     ) : (
       <div data-tilt className="art mx-auto w-full max-w-[480px] rounded-[24px] p-2">
-        <Stage kind={solution.visual} label={`3D model representing ${solution.name}`} className="aspect-[1/0.9] w-full" fallback={solution.visual === "coordination" ? <NetworkDiagram /> : undefined} />
+        <Stage
+          kind={solution.visual === "software" ? "neural" : solution.visual}
+          label={`3D model representing ${solution.name}`}
+          className="aspect-[1/0.9] w-full"
+          fallback={solution.visual === "coordination" ? <NetworkDiagram /> : undefined}
+        />
       </div>
     );
 
@@ -80,7 +86,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
       <section className="section">
         <div className="wrap">
-          <div className={isCoordination || solution.visual === "neural" ? "grid items-start gap-10 lg:grid-cols-2 lg:gap-16" : ""}>
+          <div className={isCoordination || isDigital ? "grid items-start gap-10 lg:grid-cols-2 lg:gap-16" : ""}>
             <div className="max-w-[760px]">
               <h2 className="display h2">{content.heading}</h2>
               {content.intro.map((p) => (
@@ -88,26 +94,26 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               ))}
             </div>
             {isCoordination && <DeliveryModel />}
-            {solution.visual === "neural" && <AiFlow />}
+            {isDigital && <div className="space-y-8"><ProjectShots /><AiFlow /></div>}
           </div>
         </div>
       </section>
 
       <section className="section section-soft">
         <div className="wrap">
-          <SectionHead eyebrow="Focus areas" title={isCoordination ? "Our services" : "What we deliver"}>
+          <SectionHead eyebrow="Focus areas" title="What we deliver">
             {isCoordination
-              ? "Seven services, delivered through specialized third-party service providers."
+              ? "Delivered through specialized third-party service providers."
               : "The scope of each engagement is agreed around what you need."}
           </SectionHead>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {areas.map((area) => {
-              const id = area.href.split("#")[1];
+              const { id } = area;
               return (
                 <div key={id} id={id} className={`card card-hover target:!border-[var(--accent-on-deep)] target:!bg-[var(--mint)]${areas.length % 3 === 1 ? " last:lg:col-span-3" : ""}${areas.length % 2 === 1 ? " last:sm:max-lg:col-span-2" : ""}`}>
                   <FocusIcon area={`${solution.id}/${id}`} />
                   <h3>{area.label}</h3>
-                  <p className="!mb-0">{focusAreas[solution.id]?.[id]}</p>
+                  <p className="!mb-0">{area.text}</p>
                 </div>
               );
             })}
@@ -144,7 +150,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               </div>
             ))}
           </div>
-          {solution.visual === "software" && (
+          {isDigital && (
             <p className="mt-8"><Link href="/case-studies" className="arrow-link">See our website and app projects</Link></p>
           )}
         </div>

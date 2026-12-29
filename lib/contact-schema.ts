@@ -1,11 +1,10 @@
 /** Field rules shared by the contact form and the API route, so they cannot drift apart. */
 
 export const services = [
-  "Telecommunications",
-  "Project & Resource Coordination",
-  "Software & Digital Development",
-  "AI & Intelligent Automation",
-  "Other",
+  "Project Management & Operational Support",
+  "Digital & Technology Solutions",
+  "Construction & Technical Services",
+  "Telecommunications & Infrastructure",
 ] as const;
 
 export const limits = { name: 100, email: 254, company: 150, phone: 30, country: 60, message: 5000 };

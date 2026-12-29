@@ -1,9 +1,9 @@
-import { BrainCircuit, CodeXml, RadioTower, Workflow } from "lucide-react";
+import { CodeXml, HardHat, RadioTower, Workflow } from "lucide-react";
 import type { Solution } from "@/data/solutions";
 
 const icons = {
   network: RadioTower,
-  neural: BrainCircuit,
+  construction: HardHat,
   software: CodeXml,
   coordination: Workflow,
 };

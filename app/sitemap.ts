@@ -5,10 +5,10 @@ import { legalApproved } from "@/lib/legal";
 const routes = [
   "",
   "/solutions",
-  "/solutions/telecommunications",
   "/solutions/project-resource-coordination",
   "/solutions/software-digital-development",
-  "/solutions/artificial-intelligence",
+  "/solutions/construction-technical-services",
+  "/solutions/telecommunications",
   "/industries",
   "/about",
   "/case-studies",

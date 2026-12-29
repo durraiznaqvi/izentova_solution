@@ -55,7 +55,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // services folded into the four pillars; temporary until management confirms none returns
+      // services folded into the four divisions; temporary until management confirms none returns
+      { source: "/solutions/artificial-intelligence", destination: "/solutions/software-digital-development", permanent: false },
       { source: "/solutions/it-solutions", destination: "/solutions/software-digital-development", permanent: false },
       { source: "/solutions/cybersecurity", destination: "/solutions", permanent: false },
       { source: "/solutions/consulting", destination: "/solutions", permanent: false },

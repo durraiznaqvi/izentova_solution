@@ -6,15 +6,15 @@ import { solutions } from "@/data/solutions";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "About Izentova | Telecom & Project Delivery in Riyadh",
-  "Izentova Solutions is a Riyadh company focused on telecommunications, project and resource coordination, software development and practical AI.",
+  "About Izentova | Project Delivery & Technology in Riyadh",
+  "Izentova Solutions is a Riyadh company working in project management, digital technology, construction and technical services, and telecom infrastructure.",
   "/about"
 );
 
 const principles = [
   {
     title: "What we focus on",
-    copy: "Four areas, with telecommunications and project coordination first. We would rather do these clearly than list everything in technology.",
+    copy: "Four divisions, led by project management and operational support. We would rather do these clearly than list everything in technology.",
   },
   {
     title: "How we work",
@@ -32,7 +32,7 @@ export default function AboutPage() {
       <PageHero
         label="Company"
         title="A focused technology and project delivery company"
-        sub="We operate from Riyadh, Saudi Arabia, in telecommunications, project and resource coordination, software development and practical AI."
+        sub="We operate from Riyadh, Saudi Arabia, in project management and operational support, digital and technology solutions, construction and technical services, and telecommunications infrastructure."
       />
       <section className="section section-soft">
         <div className="wrap grid gap-6 md:grid-cols-3">
@@ -51,7 +51,7 @@ export default function AboutPage() {
       </section>
       <section className="section">
         <div className="wrap max-w-[760px]">
-          <h2 className="display h2">Our four services</h2>
+          <h2 className="display h2">Our four divisions</h2>
           <ol className="mt-6 border-t border-[var(--line)]">
             {solutions.map((s) => (
               <li key={s.id} className="border-b border-[var(--line)] py-5">

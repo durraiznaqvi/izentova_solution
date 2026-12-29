@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export default function CTASection({
   title = "Tell us what needs to get done",
-  text = "A network to plan, a project to coordinate, software to build or a task to automate: send us the details and we will talk it through.",
+  text = "A project to coordinate, software to build, site work to arrange or a network to plan: send us the details and we will talk it through.",
 }: {
   title?: string;
   text?: string;

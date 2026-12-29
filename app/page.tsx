@@ -9,8 +9,8 @@ import Faq from "@/components/sections/Faq";
 import ContactSection from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = pageMetadata(
-  "Telecom, Project Coordination, Software & AI | Izentova",
-  "Riyadh company focused on telecommunications, project and resource coordination, software development and practical AI for businesses in Saudi Arabia.",
+  "Projects, Digital, Construction & Telecom | Izentova",
+  "Riyadh company for project management, digital and technology solutions, construction and technical services, and telecom infrastructure in Saudi Arabia.",
   "/"
 );
 

@@ -13,7 +13,7 @@ export default function HowWeWork() {
     <section className="section">
       <div className="wrap">
         <SectionHead eyebrow="How we work" title="Plan first, then execute">
-          The same four steps apply to a network change, a coordination assignment or a software build.
+          The same four steps apply to a coordination assignment, a software build, site work or a network change.
         </SectionHead>
         <Reveal>
           <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">

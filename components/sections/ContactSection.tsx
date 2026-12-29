@@ -12,7 +12,7 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
           <p className="eyebrow">{page ? "Contact our Riyadh office" : "Get in touch"}</p>
           <Title className={`display mt-4 ${page ? "h1" : "h2"}`}>Talk to us about your requirement</Title>
           <p className="mt-5 max-w-[400px] text-[var(--muted)]">
-            Tell us what you need: a network, a project, a piece of software or a task to automate.
+            Tell us what you need: a project, a piece of software, site work or a network.
           </p>
           <dl className="mt-9 space-y-5 text-[15px]">
             <div>

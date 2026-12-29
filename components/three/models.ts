@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { Solution } from "@/data/solutions";
 
-export type Kind = Exclude<Solution["visual"], "software">;
+export type Kind = Exclude<Solution["visual"], "software" | "construction"> | "neural";
 /** Artwork for the engagement-area cards. */
 export type Art = "net-map";
 export type Model = { group: THREE.Group; update: (t: number, energy: number) => void };

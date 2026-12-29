@@ -16,7 +16,7 @@ export default function CaseStudiesPage() {
         crumb="Case Studies"
         label="Our work"
         title="Website and app projects"
-        sub="Recent work from our software and digital development service."
+        sub="Recent work from our Digital & Technology Solutions division."
       />
       <CaseStudies intro={false} />
       <CTASection />

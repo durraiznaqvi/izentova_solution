@@ -11,7 +11,7 @@ export default function CaseStudies({ intro = true }: { intro?: boolean }) {
       <div className="wrap">
         {intro && (
           <SectionHead eyebrow="Our work" title="Websites and apps we have built">
-            Projects from our software and digital development service.
+            Projects from our Digital & Technology Solutions division.
           </SectionHead>
         )}
         {!intro && <h2 className="sr-only">Website and app projects</h2>}

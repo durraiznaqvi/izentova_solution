@@ -34,7 +34,7 @@ export default function Footer() {
               <Logo tone="light" className="h-12" />
             </Link>
             <p className="mt-5 max-w-[280px] text-sm text-[#b4cdbd]">
-              {site.tagline} Telecommunications, project and resource coordination, software development and AI
+              {site.tagline} Project management, digital technology, construction and telecom services
               from {site.city}, {site.country}.
             </p>
             {site.linkedin && (
