@@ -54,7 +54,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [{ source: "/solutions/technology-consulting", destination: "/solutions/consulting", permanent: true }];
+    return [
+      { source: "/solutions/technology-consulting", destination: "/solutions/consulting", permanent: true },
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+    ];
   },
 };
 

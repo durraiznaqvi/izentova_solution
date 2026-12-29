@@ -88,8 +88,8 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#a7c4b1]">
           <p>© {new Date().getFullYear()} Izentova Solutions. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            <Link href="/privacy" className="hover:text-white">Privacy</Link>
-            <Link href="/terms" className="hover:text-white">Terms</Link>
+            <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white">Terms of Service</Link>
             <ConsentSettings />
           </div>
         </div>

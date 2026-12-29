@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { legalApproved } from "@/lib/legal";
 
 // add lastModified only from real edit dates
 const routes = [
@@ -19,8 +20,8 @@ const routes = [
   "/insights",
   "/careers",
   "/contact",
-  "/privacy",
-  "/terms",
+  // listed only once the text is approved
+  ...(legalApproved ? ["/privacy-policy", "/terms"] : []),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

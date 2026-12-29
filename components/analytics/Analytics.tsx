@@ -63,7 +63,7 @@ export default function Analytics() {
         >
           <p className="text-[14px] text-[var(--ink)]">
             May we use Google Analytics cookies to see how this site is used?{" "}
-            <Link href="/privacy" className="underline">Privacy policy</Link>
+            <Link href="/privacy-policy" className="underline">Privacy policy</Link>
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <button type="button" className="btn btn-primary" onClick={() => decide("yes")}>Accept</button>
