@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { enquiryEmail } from "@/lib/contact-email";
+import { contactFormEnabled } from "@/lib/contact-status";
 import { clean, validate, type ContactValues } from "@/lib/contact-schema";
 import { securityLog } from "@/lib/security-log";
 import { site } from "@/lib/site";
@@ -177,6 +178,10 @@ async function handle(req: Request, ip: string | null) {
 }
 
 export async function POST(req: Request) {
+  // while the form is off nothing is read, logged, stored or emailed
+  if (!contactFormEnabled)
+    return fail(503, { error: `The contact form is temporarily unavailable. Please email ${site.email}.` });
+
   const ip = clientIp(req);
   try {
     return await handle(req, ip);

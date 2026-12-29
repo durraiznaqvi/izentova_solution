@@ -1,4 +1,6 @@
 import ContactForm from "@/components/forms/ContactForm";
+import ContactNotice from "@/components/sections/ContactNotice";
+import { contactFormEnabled } from "@/lib/contact-status";
 import { site } from "@/lib/site";
 
 export default function ContactSection({ page = false }: { page?: boolean }) {
@@ -37,9 +39,13 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
             </div>
           </dl>
         </div>
-        <div className="self-start rounded-[var(--radius)] border border-[var(--line)] bg-white p-6 shadow-[var(--shadow-lift)] sm:p-9">
-          <ContactForm />
-        </div>
+        {contactFormEnabled ? (
+          <div className="self-start rounded-[var(--radius)] border border-[var(--line)] bg-white p-6 shadow-[var(--shadow-lift)] sm:p-9">
+            <ContactForm />
+          </div>
+        ) : (
+          <ContactNotice heading={page ? "h2" : "h3"} />
+        )}
       </div>
     </section>
   );

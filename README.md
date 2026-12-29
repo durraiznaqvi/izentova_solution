@@ -39,6 +39,16 @@ WebGL. Small icons are Lucide SVGs (`components/ui/SolutionGlyph.tsx`).
 `/`, `/solutions`, six `/solutions/[slug]` pages, `/industries`, `/about`, `/case-studies`,
 `/insights`, `/careers`, `/contact`, `/privacy`, `/terms`.
 
+## Contact form is switched off
+
+The form is temporarily disabled until a reviewed privacy policy and disclosures are published.
+The page shows a notice with the email address, and `/api/contact` answers every POST with 503
+without reading or sending anything. The form code is unchanged.
+
+To switch it back on: publish the reviewed text on `/privacy` (and link it from the form if
+advised), set `contactFormEnabled` to `true` in `lib/contact-status.ts`, deploy, then send one
+test enquiry and confirm it arrives.
+
 ## Contact form setup
 
 The form posts to `app/api/contact/route.ts`, which emails each enquiry to `contact@izentova.com`
