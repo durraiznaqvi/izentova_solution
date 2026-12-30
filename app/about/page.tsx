@@ -32,7 +32,7 @@ export default function AboutPage() {
       <PageHero
         label="Company"
         title="A focused technology and project delivery company"
-        sub="We operate from Riyadh, Saudi Arabia, in project management and operational support, digital and technology solutions, construction and technical services, and telecommunications infrastructure."
+        sub="Our operations are structured around four complementary business divisions, enabling focused expertise, efficient resource coordination and reliable project delivery across Saudi Arabia."
       />
       <section className="section section-soft">
         <div className="wrap grid gap-6 md:grid-cols-3">
