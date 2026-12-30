@@ -1,7 +1,25 @@
 import Link from "next/link";
 import Stage from "@/components/three/Stage";
 import Button from "@/components/ui/Button";
+import Logo from "@/components/ui/Logo";
 import { solutions } from "@/data/solutions";
+
+function Division({ solution: s }: { solution: (typeof solutions)[number] }) {
+  return (
+    <li>
+      <Link href={s.slug} className="art flex h-full flex-col rounded-[20px] p-2 sm:p-3">
+        <Stage
+          kind={s.visual === "software" ? "neural" : s.visual}
+          label={`3D model representing ${s.name}`}
+          className="aspect-[1/0.86] w-full"
+        />
+        <span className="mt-1 px-1 pb-1 text-[12.5px] font-semibold leading-snug text-[var(--green)] sm:text-[13.5px]">
+          <span className="opacity-60">{s.index}</span> {s.name}
+        </span>
+      </Link>
+    </li>
+  );
+}
 
 export default function Hero() {
   return (
@@ -25,23 +43,29 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* all four divisions, in the approved order */}
-        <ul className="relative mx-auto grid w-full max-w-[560px] grid-cols-2 gap-3 sm:gap-4">
-          {solutions.map((s) => (
-            <li key={s.id}>
-              <Link href={s.slug} className="art flex h-full flex-col rounded-[20px] p-2 sm:p-3">
-                <Stage
-                  kind={s.visual === "software" ? "neural" : s.visual}
-                  label={`3D model representing ${s.name}`}
-                  className="aspect-[1/0.86] w-full"
-                />
-                <span className="mt-1 px-1 pb-1 text-[12.5px] font-semibold leading-snug text-[var(--green)] sm:text-[13.5px]">
-                  <span className="opacity-60">{s.index}</span> {s.name}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {/* all four divisions, in the approved order, joined to the one company */}
+        <div className="mx-auto w-full max-w-[560px]">
+          <ul className="grid grid-cols-2 gap-x-3 sm:gap-x-4">
+            {solutions.slice(0, 2).map((s) => (
+              <Division key={s.id} solution={s} />
+            ))}
+          </ul>
+          <div className="relative flex h-24 items-center justify-center sm:h-28">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full">
+              {["M25 0V50H50", "M75 0V50H50", "M25 100V50H50", "M75 100V50H50"].map((d) => (
+                <path key={d} d={d} fill="none" stroke="var(--green)" strokeWidth="2" vectorEffect="non-scaling-stroke" className="dash" />
+              ))}
+            </svg>
+            <div className="relative rounded-full border-2 border-[var(--green)] bg-white px-4 py-3 shadow-[var(--shadow)] sm:px-6 sm:py-4">
+              <Logo className="!h-7 !w-auto sm:!h-9" />
+            </div>
+          </div>
+          <ul className="grid grid-cols-2 gap-x-3 sm:gap-x-4">
+            {solutions.slice(2).map((s) => (
+              <Division key={s.id} solution={s} />
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
