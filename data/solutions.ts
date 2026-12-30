@@ -14,7 +14,7 @@ export type Solution = {
 };
 
 const coordination =
-  "We provide project planning, resource coordination, subcontractor management and operational support through specialized third-party service providers, ensuring efficient project execution and timely delivery.";
+  "We provide structured project planning, resource coordination, subcontractor management and operational support. We coordinate with qualified service providers to facilitate project execution while maintaining oversight of schedules, deliverables and performance.";
 
 const digital =
   "Websites, mobile apps and custom software, developed around your business requirements. Practical AI for enquiries, calls, data and images, applied to a defined business task.";
