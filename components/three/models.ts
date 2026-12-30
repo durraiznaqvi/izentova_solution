@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { Solution } from "@/data/solutions";
 
-export type Kind = Exclude<Solution["visual"], "software" | "construction"> | "neural";
+export type Kind = Exclude<Solution["visual"], "software"> | "neural";
 /** Artwork for the engagement-area cards. */
 export type Art = "net-map";
 export type Model = { group: THREE.Group; update: (t: number, energy: number) => void };
@@ -321,6 +321,60 @@ function coordination(): Model {
   };
 }
 
+/* construction: a building frame going up beside a tower crane */
+function construction(): Model {
+  const m = mats();
+  const group = new THREE.Group();
+  mesh(cyl(1.62, 0.12, 64), m.white, group, 0, 0.06);
+
+  const xs = [-0.95, -0.35, 0.25];
+  const zs = [-0.4, 0.4];
+  const columns: [THREE.Vector3, THREE.Vector3][] = [];
+  for (const x of xs) for (const z of zs) columns.push([V(x, 0.12, z), V(x, 1.92, z)]);
+  struts(columns, 0.035, m.green, group);
+  // two finished floors and an open top frame
+  for (const y of [0.72, 1.32]) mesh(box(1.4, 0.09, 1.0, 0.02), m.white, group, -0.35, y, 0);
+  const beams: [THREE.Vector3, THREE.Vector3][] = [];
+  for (const z of zs) beams.push([V(-0.95, 1.92, z), V(0.25, 1.92, z)]);
+  for (const x of xs) beams.push([V(x, 1.92, -0.4), V(x, 1.92, 0.4)]);
+  struts(beams, 0.03, m.green, group);
+  for (const x of [-0.65, -0.05]) mesh(box(0.46, 0.46, 0.05, 0.02), m.soft, group, x, 0.41, 0.4);
+  mesh(box(0.46, 0.46, 0.05, 0.02), m.soft, group, -0.65, 1.015, 0.4);
+
+  // tower crane
+  const mast: [THREE.Vector3, THREE.Vector3][] = [];
+  const corner = (i: number, y: number) => V(0.85 + (i % 2 ? 0.1 : -0.1), y, -0.3 + (i < 2 ? 0.1 : -0.1));
+  for (let i = 0; i < 4; i++) mast.push([corner(i, 0.12), corner(i, 2.6)]);
+  for (let k = 0; k < 6; k++) {
+    const y = 0.12 + k * 0.41;
+    mast.push([corner(0, y), corner(1, y + 0.41)], [corner(2, y), corner(3, y + 0.41)]);
+  }
+  struts(mast, 0.02, m.deep, group);
+  mesh(box(0.32, 0.22, 0.3), m.green, group, 0.85, 2.68, -0.3);
+  struts([[V(1.35, 2.82, -0.3), V(-0.75, 2.82, -0.3)], [V(0.85, 3.1, -0.3), V(-0.4, 2.82, -0.3)], [V(0.85, 3.1, -0.3), V(1.3, 2.82, -0.3)], [V(0.85, 2.7, -0.3), V(0.85, 3.1, -0.3)]], 0.022, m.deep, group);
+  mesh(box(0.26, 0.2, 0.24), m.deep, group, 1.28, 2.7, -0.3);
+  const load = new THREE.Group();
+  load.position.set(-0.45, 2.82, -0.3);
+  group.add(load);
+  const cable = mesh(cyl(0.008, 1, 6), m.steel, load);
+  const beam = mesh(box(0.55, 0.09, 0.12, 0.02), m.glow, load);
+
+  // materials and a hard hat on site
+  for (const [x, y] of [[0.75, 0.22], [1.0, 0.22], [0.875, 0.42]]) mesh(box(0.22, 0.18, 0.3), m.soft, group, x, y, 0.65);
+  mesh(new THREE.SphereGeometry(0.16, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), m.glow, group, -0.2, 0.14, 1.05);
+  mesh(cyl(0.2, 0.03), m.glow, group, -0.2, 0.135, 1.05);
+
+  return {
+    group,
+    update(t, energy) {
+      const drop = 0.38 + Math.sin(t * 0.8 * (1 + energy * 0.5)) * 0.14;
+      cable.scale.y = drop;
+      cable.position.y = -drop / 2;
+      beam.position.y = -drop;
+    },
+  };
+}
+
 export const builders: Record<Kind | Art, () => Model> = {
-  network: telecom, neural, coordination, "net-map": netMap,
+  network: telecom, construction, neural, coordination, "net-map": netMap,
 };

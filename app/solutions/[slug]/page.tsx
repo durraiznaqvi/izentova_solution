@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AiFlow from "@/components/visualizations/AiFlow";
@@ -18,6 +19,13 @@ import FaqList from "@/components/ui/FaqList";
 import Button from "@/components/ui/Button";
 import { serviceContent } from "@/data/service-content";
 import { site } from "@/lib/site";
+
+const telecomPhotos = [
+  { src: "/telecom/installation.webp", caption: "Telecom Survey & Installation", alt: "Antenna dish mounted on a telecom tower" },
+  { src: "/telecom/tower.webp", caption: "Tower & Civil Infrastructure", alt: "Crane lifting a section of a telecom tower" },
+  { src: "/telecom/integration.webp", caption: "Network Integration", alt: "Network equipment and cabling in a rack" },
+  { src: "/telecom/cctv.webp", caption: "CCTV & Surveillance Systems", alt: "Dome security camera being installed" },
+];
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.id }));
@@ -96,6 +104,25 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             {isCoordination && <DeliveryModel />}
             {isDigital && <div className="space-y-8"><ProjectShots /><AiFlow /></div>}
           </div>
+          {solution.id === "telecommunications" && (
+            <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+              {telecomPhotos.map((photo) => (
+                <li key={photo.src}>
+                  <figure>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={247}
+                      height={309}
+                      sizes="(min-width: 1024px) 280px, 50vw"
+                      className="aspect-[4/5] w-full rounded-[20px] object-cover"
+                    />
+                    <figcaption className="mt-3 text-[13.5px] text-[var(--muted)]">{photo.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
 

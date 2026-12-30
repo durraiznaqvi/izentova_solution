@@ -1,5 +1,7 @@
+import Link from "next/link";
 import Stage from "@/components/three/Stage";
 import Button from "@/components/ui/Button";
+import { solutions } from "@/data/solutions";
 
 export default function Hero() {
   return (
@@ -23,17 +25,23 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* the two lead divisions */}
-        <div className="relative mx-auto w-full max-w-[560px] pb-6">
-          <Stage
-            kind="coordination"
-            label="3D model of a project board linked to teams, resources and vendors"
-            className="aspect-[1/0.92] w-[78%]"
-          />
-          <div className="art absolute bottom-0 right-0 w-[44%] rounded-[20px] p-1">
-            <Stage kind="neural" label="3D model of an AI network, representing digital solutions" className="aspect-[1/0.86] w-full" />
-          </div>
-        </div>
+        {/* all four divisions, in the approved order */}
+        <ul className="relative mx-auto grid w-full max-w-[560px] grid-cols-2 gap-3 sm:gap-4">
+          {solutions.map((s) => (
+            <li key={s.id}>
+              <Link href={s.slug} className="art flex h-full flex-col rounded-[20px] p-2 sm:p-3">
+                <Stage
+                  kind={s.visual === "software" ? "neural" : s.visual}
+                  label={`3D model representing ${s.name}`}
+                  className="aspect-[1/0.86] w-full"
+                />
+                <span className="mt-1 px-1 pb-1 text-[12.5px] font-semibold leading-snug text-[var(--green)] sm:text-[13.5px]">
+                  <span className="opacity-60">{s.index}</span> {s.name}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

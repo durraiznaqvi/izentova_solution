@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     // the image optimizer may only read our own artwork
-    localPatterns: [{ pathname: "/work/**" }, { pathname: "/brand/**" }],
+    localPatterns: [{ pathname: "/work/**" }, { pathname: "/brand/**" }, { pathname: "/telecom/**" }],
     remotePatterns: [],
   },
   async headers() {
