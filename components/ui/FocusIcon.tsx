@@ -1,5 +1,5 @@
 import {
-  AudioLines, Bot, Brain, BrickWall, Cable, Cctv, ChartColumn, ClipboardList, Code, Droplets, Globe, Handshake, HardHat, Headset, MapPinned, PaintRoller, RadioTower, SatelliteDish, ScanEye, Server, Smartphone, Sparkles, Truck, UsersRound, Wifi, Workflow, Wrench, Zap, type LucideIcon,
+  AudioLines, Bot, Brain, BrickWall, Cable, Cctv, ClipboardCheck, ChartColumn, ClipboardList, Code, Droplets, Globe, Handshake, HardHat, MapPinned, PaintRoller, RadioTower, ScanEye, Server, Smartphone, Sparkles, Truck, UsersRound, Workflow, Wrench, Zap, type LucideIcon,
 } from "lucide-react";
 
 /** One symbol per focus area, keyed by "solution id/area anchor". */
@@ -28,12 +28,10 @@ const icons: Record<string, LucideIcon> = {
   "construction-technical-services/installation": Cable,
   "construction-technical-services/site-support": HardHat,
   "telecommunications/installation": Wrench,
-  "telecommunications/microwave": SatelliteDish,
-  "telecommunications/wireless": Wifi,
   "telecommunications/towers": RadioTower,
   "telecommunications/cctv": Cctv,
   "telecommunications/integration": Cable,
-  "telecommunications/infrastructure-support": Headset,
+  "telecommunications/handover": ClipboardCheck,
 };
 
 /** `bare` draws the symbol alone, for tight lists. */

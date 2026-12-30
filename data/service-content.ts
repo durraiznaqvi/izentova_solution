@@ -97,18 +97,18 @@ export const serviceContent: Record<string, ServiceContent> = {
     ],
     related: [
       { slug: "project-resource-coordination", anchor: "Project management and operational support", why: "Planning, providers and reporting around site work." },
-      { slug: "telecommunications", anchor: "Telecommunications and infrastructure", why: "Telecom installation, towers and CCTV systems." },
+      { slug: "telecommunications", anchor: "Telecommunications and infrastructure", why: "Telecom survey and installation, tower works and surveillance systems." },
     ],
   },
   telecommunications: {
     title: "Telecom Infrastructure Services in Saudi Arabia | Izentova",
-    description: "Telecom installation, microwave and wireless infrastructure, towers, CCTV and network integration from Riyadh for organizations in Saudi Arabia.",
+    description: "Telecom survey and installation, tower and civil works, network integration, CCTV and site handover from Riyadh for organizations in Saudi Arabia.",
     heading: "Telecom infrastructure and network solutions in Saudi Arabia",
     intro: [
       "Izentova works with organizations whose services depend on the network. The work covers the infrastructure itself, the connections between sites and systems, and the coordination needed to change them.",
       "Few networks start from a blank sheet. We plan around the equipment, vendors and processes already in service, so changes can be introduced in stages while the current network keeps running.",
     ],
-    approach: ["Requirements", "Network Planning", "Integration", "Implementation Support", "Operations Support"],
+    approach: ["Site Survey", "Planning", "Installation", "Testing & Integration", "Acceptance & Handover"],
     applicationsHeading: "Where telecom solutions apply",
     applications: [
       { sector: "Multi-site organizations", use: "Connecting offices and locations, with visibility of how the links are performing." },

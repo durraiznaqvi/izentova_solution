@@ -16,7 +16,7 @@ const descriptions: Record<string, string> = {
   "project-resource-coordination": "Project planning and site support through specialized third-party providers.",
   "software-digital-development": "AI, websites, mobile apps, software and automation.",
   "construction-technical-services": "Electrical, plumbing and civil works, finishing and installation.",
-  telecommunications: "Telecom installation, wireless, towers, CCTV and network integration.",
+  telecommunications: "Survey and installation, towers, integration, CCTV and handover.",
 };
 
 export const solutionsMenu: NavCategory[] = solutions.map((s) => ({
